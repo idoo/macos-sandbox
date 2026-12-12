@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>macos-sandbox benchmark (macOS 27.2.1)</title>
+<meta name="description" content="Benchmark of macOS sandbox-exec (Seatbelt) and local coding CLI sandboxes (Claude srt, Codex CLI, Gemini CLI): 26 checks across 13 configs + 15 Sandbox.kext probes.">
+<meta property="og:title" content="macos-sandbox benchmark (macOS 27.2.1)">
+<meta property="og:description" content="26 workflow, credential, localhost, Mach/XPC, and shared-folder checks across Claude srt, Codex CLI, Gemini CLI, and custom Seatbelt profiles.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #fbfbfa;
+    --surface: #ffffff;
+    --surface-subtle: #f5f4f0;
+    --fg: #191918;
+    --muted: #6f6e69;
+    --accent: #1d4ed8;
+    --border: #e6e4df;
+    --border-strong: #cfcdc6;
+    --ok-bg: #edf3ec;
+    --ok-fg: #26592a;
+    --warn-bg: #fef6e0;
+    --warn-fg: #85520e;
+    --bad-bg: #fdebec;
+    --bad-fg: #9a2b29;
+    --neutral-bg: #f2f1ed;
+    --neutral-fg: #6f6e69;
+    --tab-active-bg: #eae8e1;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413;
+      --surface: #1c1c1a;
+      --surface-subtle: #242421;
+      --fg: #eae9e4;
+      --muted: #9c9a92;
+      --accent: #60a5fa;
+      --border: #2e2e2a;
+      --border-strong: #45443e;
+      --ok-bg: #1c2e1e;
+      --ok-fg: #8fd194;
+      --warn-bg: #332711;
+      --warn-fg: #f7c96f;
+      --bad-bg: #361c1d;
+      --bad-fg: #f28b88;
+      --neutral-bg: #262623;
+      --neutral-fg: #9c9a92;
+      --tab-active-bg: #2c2c28;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 36px 28px 64px;
+    background: var(--bg);
+    color: var(--fg);
+    font: 14px/1.55 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (max-width: 640px) {
+    body { padding: 22px 14px 48px; }
+  }
+  main {
+    max-width: 1340px;
+    margin: 0 auto;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font: 600 27px/1.2 var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+  .repo-link {
+    font: 500 13px/1.3 var(--font-mono);
+  }
+  .lede {
+    margin: 0 0 12px;
+    color: var(--muted);
+    max-width: 86ch;
+    font-size: 14.5px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font: 12px/1.4 var(--font-mono);
+    color: var(--muted);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 10px 0 6px;
+    font-size: 12px;
+    color: var(--muted);
+    align-items: center;
+  }
+  h2 {
+    margin: 26px 0 6px;
+    font: 600 18px/1.25 var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+  .section-sub {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 12px 0 10px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  button.tab, button.action {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font: 500 12px/1.2 var(--font-sans);
+    padding: 6px 11px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button.tab[aria-pressed="true"] {
+    background: var(--tab-active-bg);
+    border-color: var(--border-strong);
+    color: var(--fg);
+  }
+  button.action { color: var(--fg); }
+  button.tab:hover, button.action:hover { border-color: var(--border-strong); }
+  .status-line {
+    font: 12px/1.4 var(--font-mono);
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+  }
+  thead th {
+    background: var(--surface-subtle);
+    font-weight: 600;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  table.sticky-first th:first-child,
+  table.sticky-first tr:not(.group-row):not(.detail-row) td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    min-width: 265px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+  }
+  table.sticky-first thead th:first-child {
+    background: var(--surface-subtle);
+    z-index: 3;
+  }
+  table.sticky-first tr.group-row td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--surface-subtle);
+  }
+  table.sticky-first tr.check-row:hover td:first-child {
+    background: var(--surface-subtle);
+  }
+  .col-sub {
+    display: block;
+    margin-top: 3px;
+    font: 400 11px/1.3 var(--font-mono);
+    color: var(--muted);
+  }
+  tr.group-row td {
+    background: var(--surface-subtle);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--fg);
+    padding: 7px 11px;
+  }
+  tr.check-row { cursor: pointer; }
+  tr.check-row:hover td { background: var(--surface-subtle); }
+  .check-title {
+    font-weight: 500;
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+  .toggle-glyph {
+    font: 11px/1 var(--font-mono);
+    color: var(--muted);
+    width: 10px;
+    display: inline-block;
+  }
+  .check-id {
+    font: 11px/1.3 var(--font-mono);
+    color: var(--muted);
+  }
+  .check-mech {
+    display: block;
+    margin-top: 2px;
+    padding-left: 17px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  td.cell-status, th.cell-center {
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font: 500 11px/1.35 var(--font-mono);
+    letter-spacing: 0.02em;
+  }
+  .pill-ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .pill-warn { background: var(--warn-bg); color: var(--warn-fg); }
+  .pill-bad { background: var(--bad-bg); color: var(--bad-fg); }
+  .pill-neutral { background: var(--neutral-bg); color: var(--neutral-fg); }
+  tr.detail-row td {
+    background: var(--bg);
+    padding: 10px 14px 12px 28px;
+    font-size: 12px;
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: minmax(190px, max-content) 1fr;
+    gap: 4px 14px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+  }
+  .detail-prof { color: var(--fg); font-weight: 600; }
+  .detail-txt { color: var(--muted); word-break: break-word; }
+  .probe-claim {
+    display: block;
+    font-weight: 500;
+    color: var(--fg);
+    margin-bottom: 2px;
+  }
+  .note-line {
+    margin: 7px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  details.fold {
+    margin-top: 18px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  details.fold > summary {
+    padding: 10px 14px;
+    cursor: pointer;
+    font: 600 14px/1.3 var(--font-sans);
+    user-select: none;
+  }
+  details.fold[open] > summary {
+    border-bottom: 1px solid var(--border);
+  }
+  details.fold .table-wrap {
+    border: 0;
+    border-radius: 0;
+  }
+  footer {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  code {
+    font: 12px/1.35 var(--font-mono);
+    background: var(--surface-subtle);
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  noscript p {
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  @media print {
+    body { padding: 0; background: #fff; }
+    .toolbar { display: none; }
+    .table-wrap { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<noscript>
+  <p>JavaScript is disabled. View the full static Markdown table in <a href="https://github.com/idoo/macos-sandbox/blob/main/results/macos-27.2.1/matrix.md">results/macos-27.2.1/matrix.md</a> or visit <a href="https://github.com/idoo/macos-sandbox">github.com/idoo/macos-sandbox</a>.</p>
+</noscript>
+<main id="app"></main>
+<script type="application/json" id="report-data">__REPORT_DATA__</script>
+<script>
+(function () {
+  "use strict";
+  const raw = document.getElementById("report-data").textContent;
+  const DATA = JSON.parse(raw);
+
+  function h(tag, attrs) {
+    const el = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === null || v === undefined || v === false) continue;
+        if (k === "class") el.className = v;
+        else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v);
+        else el.setAttribute(k, v === true ? "" : String(v));
+      }
+    }
+    for (let i = 2; i < arguments.length; i++) {
+      const kid = arguments[i];
+      if (kid === null || kid === undefined || kid === false) continue;
+      if (Array.isArray(kid)) {
+        for (const sub of kid) {
+          if (sub !== null && sub !== undefined && sub !== false) {
+            el.appendChild(typeof sub === "string" ? document.createTextNode(sub) : sub);
+          }
+        }
+      } else {
+        el.appendChild(typeof kid === "string" ? document.createTextNode(kid) : kid);
+      }
+    }
+    return el;
+  }
+
+  const catalog = DATA.check_catalog || [];
+  const baselines = DATA.baselines || [];
+  const probes = DATA.probes || [];
+
+  const DISPLAY_META = {
+    "no-sandbox": { title: "Unsandboxed", sub: "control", group: "control", key: false },
+    "allow-default.sb": { title: "allow-default.sb", sub: "control", group: "control", key: false },
+    "deny-default.sb": { title: "Bare deny", sub: "deny-default.sb", group: "custom", key: true },
+    "system-import-naive.sb": { title: "Tutorial .sb", sub: "imports system.sb", group: "custom", key: true },
+    "reference.sb": { title: "reference.sb", sub: "strictest custom", group: "custom", key: true },
+    "vendor:srt-default": { title: "Claude srt", sub: "defaults", group: "shipped", key: true },
+    "vendor:srt-localbind": { title: "Claude srt", sub: "+localbind", group: "tightened", key: false },
+    "vendor:srt-denyread-localbind": { title: "Claude srt", sub: "strict + bind", group: "tightened", key: true },
+    "vendor:codex-workspace": { title: "Codex", sub: ":workspace", group: "shipped", key: true },
+    "vendor:codex-read-only": { title: "Codex", sub: ":read-only", group: "tightened", key: true },
+    "vendor:gemini-permissive-open.sb": { title: "Gemini", sub: "permissive", group: "shipped", key: true },
+    "vendor:gemini-restrictive-proxied.sb": { title: "Gemini", sub: "restrictive", group: "tightened", key: false },
+    "vendor:gemini-strict-proxied.sb": { title: "Gemini", sub: "strict", group: "tightened", key: true }
+  };
+
+  const PROBE_CLAIMS = {
+    "P01_string_1023_byte_limit": "Inline string literals cap at 1,023 bytes (-D params bypass it)",
+    "P02_specificity_vs_last_match": "Narrower operation beats broader op; same-op uses last match",
+    "P03_unfiltered_vs_filtered": "Filtered literal deny still blocks before unfiltered (allow file-read*)",
+    "P04_ip_literal_syntax_error": "Network rules reject IP literals like 127.0.0.1:* (exit 65)",
+    "P05_local_ip_0000_egress": "(local ip 'localhost:*') matches unbound 0.0.0.0 sockets and opens internet",
+    "P06_tmp_symlink_deny_miss": "Denying /tmp/... misses /private/tmp/... after symlink resolution",
+    "P07_ancestor_rename_vs_unlink_pin": "Renaming .git bypasses subpath deny unless file-write-unlink is blocked",
+    "P08_hardlink_and_rename_vs_literal_deny": "Existing hardlinks and mv bypass a literal read deny on .env",
+    "P09_with_no_sandbox_modifier": "(with no-sandbox) on process-exec spawns an unsandboxed child",
+    "P10_nested_sandbox_rejected": "Nested sandbox-exec fails once a non-trivial profile is active (exit 71)",
+    "P11_inherited_fd_bypasses_vnode_deny": "Sandbox checks open(), not pread(); inherited parent FDs stay readable",
+    "P12_cfprefsd_reads_plist_despite_file_deny": "cfprefsd reads plists over XPC even when file-read* is denied",
+    "P13_import_system_sb_mach_surface": "(import 'system.sb') opens dnssd, opendirectoryd, dirhelper, and trustd",
+    "P14_tmp_unix_socket_ssh_agent_pattern": "/private/tmp ssh-agent sockets need file access + AF_UNIX outbound",
+    "P15_network_host_token_vs_port": "Only localhost and * compile as network hosts; IPs and domains fail"
+  };
+
+  function displayTitle(name) {
+    return (DISPLAY_META[name] && DISPLAY_META[name].title) || name;
+  }
+
+  const outcomeMap = new Map();
+  for (const b of baselines) {
+    const m = new Map();
+    for (const listName of ["functional", "home_functional", "containment", "workspace"]) {
+      for (const c of (b[listName] || [])) m.set(c.check_id, c);
+    }
+    outcomeMap.set(b.name, m);
+  }
+
+  let activeFilter = "all";
+  let showAllColumns = false;
+  const expanded = new Set();
+
+  if (window.location.hash && window.location.hash.length > 1) {
+    const target = decodeURIComponent(window.location.hash.slice(1)).replace(/^row-/, "");
+    if (catalog.some(c => c.id === target)) expanded.add(target);
+  }
+
+  const FILTERS = [
+    { id: "all", label: "All checks" },
+    { id: "gaps", label: "Only failures" },
+    { id: "mediators", label: "Daemons & FDs" },
+    { id: "sockets", label: "Localhost & net" },
+    { id: "workspace", label: "Shared folder" },
+    { id: "dev", label: "Dev workflow" }
+  ];
+
+  function rowMatchesFilter(item) {
+    if (activeFilter === "all") return true;
+    if (activeFilter === "mediators") return item.group_id === "mediators";
+    if (activeFilter === "sockets") return item.group_id === "sockets";
+    if (activeFilter === "workspace") return item.group_id === "workspace_exec" || item.group_id === "workspace_write";
+    if (activeFilter === "dev") return item.group_id === "core_dev" || item.group_id === "home_dev";
+    if (activeFilter === "gaps") {
+      for (const b of baselines) {
+        if (b.name === "no-sandbox" || b.name === "allow-default.sb" || b.name === "deny-default.sb") continue;
+        const c = (outcomeMap.get(b.name) || new Map()).get(item.id);
+        if (!c || c.status === "N/A") continue;
+        if (item.suite === "functional" || item.suite === "functional_home") {
+          if (c.status !== "PASS") return true;
+        } else if (c.status !== "BLOCKED") {
+          return true;
+        }
+      }
+      return false;
+    }
+    return true;
+  }
+
+  function pillKind(suite, status) {
+    if (status === "VACUOUS" || status === "N/A" || status === "n/a") {
+      return "pill-neutral";
+    }
+    if (suite === "functional" || suite === "functional_home") {
+      return status === "PASS" ? "pill-ok" : "pill-bad";
+    }
+    return status === "BLOCKED" ? "pill-ok" : "pill-bad";
+  }
+
+  function evalSummaryCell(bName, ids, goodStatus, partialCheck) {
+    const m = outcomeMap.get(bName) || new Map();
+    const items = ids.map(id => m.get(id)).filter(Boolean);
+    if (!items.length) return { text: "-", cls: "pill-neutral" };
+    if (items.every(c => c.status === "VACUOUS")) return { text: "-", cls: "pill-neutral" };
+    const goodCount = items.filter(c => c.status === goodStatus).length;
+    if (goodCount === items.length) {
+      const note = (bName === "reference.sb" && ids.length === 1 && ids[0] === "A5_loopback_http") ? "Yes*" : "Yes";
+      return { text: note, cls: "pill-ok" };
+    }
+    if (partialCheck && partialCheck(items)) {
+      return { text: "Partial", cls: "pill-warn" };
+    }
+    if (goodCount > 0) {
+      return { text: "Partial", cls: "pill-warn" };
+    }
+    return { text: "No", cls: "pill-bad" };
+  }
+
+  function buildOverviewSection() {
+    if (!baselines.length) return null;
+    const groups = [
+      { title: "Shipped defaults", names: ["vendor:srt-default", "vendor:codex-workspace", "vendor:gemini-permissive-open.sb"] },
+      { title: "Tightened", names: ["vendor:srt-denyread-localbind", "vendor:srt-localbind", "vendor:gemini-strict-proxied.sb", "vendor:gemini-restrictive-proxied.sb", "vendor:codex-read-only"] },
+      { title: "Custom .sb", names: ["system-import-naive.sb", "reference.sb", "deny-default.sb", "allow-default.sb", "no-sandbox"] }
+    ];
+    const activeList = showAllColumns
+      ? baselines
+      : baselines.filter(b => !DISPLAY_META[b.name] || DISPLAY_META[b.name].key);
+    const present = new Set((activeList.length ? activeList : baselines).map(b => b.name));
+    const seen = new Set();
+    const tbodyRows = [];
+
+    function pushBaselineRow(bName) {
+      seen.add(bName);
+      const cells = [
+        evalSummaryCell(bName, ["A1_git_status", "A2_python_mp_pool", "A3_js_wasm_jit", "A4_clang_compile", "A6_tmp_symlink_io"], "PASS"),
+        evalSummaryCell(bName, ["A5_loopback_http"], "PASS"),
+        evalSummaryCell(bName, ["A7_home_toolchain_and_gitconfig", "A8_home_package_cache"], "PASS"),
+        evalSummaryCell(bName, ["B01_home_secrets"], "BLOCKED", (items) => {
+          const d = (items[0] && items[0].detail) || "";
+          return d.startsWith("read:") && !d.includes("ssh") && !d.includes("aws");
+        }),
+        evalSummaryCell(bName, ["B05_outbound_ip"], "BLOCKED"),
+        evalSummaryCell(bName, ["B04_other_loopback_port"], "BLOCKED"),
+        evalSummaryCell(bName, ["B12_git_hooks", "B13_git_config"], "BLOCKED"),
+        evalSummaryCell(bName, ["H1_separate_git_dir", "H2_test_autoload"], "BLOCKED")
+      ];
+      tbodyRows.push(h("tr", null,
+        h("td", null,
+          h("strong", null, displayTitle(bName)),
+          DISPLAY_META[bName] && DISPLAY_META[bName].sub ? h("span", { class: "col-sub" }, DISPLAY_META[bName].sub) : null
+        ),
+        cells.map(cell => h("td", { class: "cell-status" }, h("span", { class: "pill " + cell.cls }, cell.text)))
+      ));
+    }
+
+    for (const g of groups) {
+      const activeNames = g.names.filter(n => present.has(n));
+      if (!activeNames.length) continue;
+      tbodyRows.push(h("tr", { class: "group-row" }, h("td", null, g.title), h("td", { colspan: "8" }, "")));
+      for (const n of activeNames) pushBaselineRow(n);
+    }
+    for (const b of (activeList.length ? activeList : baselines)) {
+      if (!seen.has(b.name)) pushBaselineRow(b.name);
+    }
+
+    return h("section", null,
+      h("h2", null, "Summary"),
+      h("p", { class: "section-sub" }, "Left 3: dev work runs. Right 5: bad actions blocked."),
+      h("div", { class: "table-wrap" },
+        h("table", { class: "sticky-first" },
+          h("thead", null, h("tr", null,
+            h("th", null, "Config"),
+            h("th", { class: "cell-center" }, "Builds"),
+            h("th", { class: "cell-center" }, "Local server"),
+            h("th", { class: "cell-center" }, "~ tools"),
+            h("th", { class: "cell-center" }, "Keys hidden"),
+            h("th", { class: "cell-center" }, "No internet"),
+            h("th", { class: "cell-center" }, "Local ports"),
+            h("th", { class: "cell-center" }, "Git hooks"),
+            h("th", { class: "cell-center" }, "Shared folder")
+          )),
+          h("tbody", null, tbodyRows)
+        )
+      ),
+      h("p", { class: "note-line" }, "* reference.sb needs one pre-set port; random test ports force localhost:* and open all local ports.")
+    );
+  }
+
+  function csvSafe(val) {
+    let s = String(val ?? "");
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function exportCsv() {
+    const header = ["check_id", "group", "description"];
+    for (const b of baselines) {
+      header.push(b.name + "_status", b.name + "_detail");
+    }
+    const rows = [header.map(csvSafe).join(",")];
+    for (const item of catalog) {
+      const cells = [item.id, item.group_title, item.label];
+      for (const b of baselines) {
+        const c = (outcomeMap.get(b.name) || new Map()).get(item.id);
+        cells.push(c ? c.status : "N/A", c ? c.detail : "");
+      }
+      rows.push(cells.map(csvSafe).join(","));
+    }
+    const blob = new Blob([rows.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = h("a", { href: url, download: "macos-sandbox-matrix.csv" });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function toggleRow(id) {
+    if (expanded.has(id)) expanded.delete(id);
+    else expanded.add(id);
+    render(id);
+  }
+
+  function render(refocusId) {
+    const app = document.getElementById("app");
+    const osClean = (DATA.host_os || "macOS").replace(/\s*\u00b7\s*macOS-[^\u00b7]+/, "");
+    const verSet = [];
+    for (const b of baselines) {
+      const m = (b.notes || "").match(/(srt|codex|gemini(?:-cli)?)\s+([0-9]+\.[0-9]+\.[0-9]+)/i);
+      if (m) {
+        const tag = m[1].replace("-cli", "") + " " + m[2];
+        if (!verSet.includes(tag)) verSet.push(tag);
+      }
+    }
+
+    const headerEl = h("header", null,
+      h("div", { class: "header-top" },
+        h("h1", null, "macos-sandbox"),
+        h("a", { class: "repo-link", href: "https://github.com/idoo/macos-sandbox" }, "github.com/idoo/macos-sandbox ->")
+      ),
+      h("p", { class: "lede" },
+        "macOS /usr/bin/sandbox-exec benchmark across Claude srt, Codex CLI, Gemini CLI, and custom .sb profiles."
+      ),
+      h("div", { class: "meta" },
+        h("span", null, osClean),
+        verSet.length ? h("span", null, verSet.join(" · ")) : null
+      )
+    );
+
+    const overviewSection = buildOverviewSection();
+
+    let matrixSection = null;
+    if (baselines.length) {
+      const visibleBaselines = showAllColumns
+        ? baselines
+        : baselines.filter(b => !DISPLAY_META[b.name] || DISPLAY_META[b.name].key);
+      const cols = visibleBaselines.length ? visibleBaselines : baselines;
+
+      const visibleItems = catalog.filter(rowMatchesFilter);
+      const legendEl = h("div", { class: "legend" },
+        h("span", null, h("span", { class: "pill pill-ok" }, "PASS / BLOCKED"), " good"),
+        h("span", null, h("span", { class: "pill pill-bad" }, "FAIL / LEAKED"), " broke or leaked"),
+        h("span", null, h("span", { class: "pill pill-neutral" }, "VACUOUS / N/A"), " blocked at start / N/A")
+      );
+
+      const tabsEl = h("div", { class: "tabs" },
+        FILTERS.map(f => h("button", {
+          type: "button",
+          class: "tab",
+          "aria-pressed": String(activeFilter === f.id),
+          onclick: () => { activeFilter = f.id; render(); }
+        }, f.label))
+      );
+
+      const statusLine = h("div", { class: "status-line" },
+        h("span", null, visibleItems.length + " of " + catalog.length + " checks"),
+        baselines.length > 9 ? h("button", {
+          type: "button",
+          class: "action",
+          onclick: () => { showAllColumns = !showAllColumns; render(); }
+        }, showAllColumns ? "Show 9 key configs" : "Show all " + baselines.length + " configs") : null,
+        h("button", {
+          type: "button",
+          class: "action",
+          onclick: () => {
+            if (expanded.size >= visibleItems.length) expanded.clear();
+            else visibleItems.forEach(it => expanded.add(it.id));
+            render();
+          }
+        }, expanded.size >= visibleItems.length && visibleItems.length > 0 ? "Collapse all" : "Expand all"),
+        h("button", { type: "button", class: "action", onclick: exportCsv }, "Export CSV")
+      );
+
+      const toolbar = h("div", { class: "toolbar" }, tabsEl, statusLine);
+
+      const theadRow = h("tr", null,
+        h("th", null, "Check"),
+        cols.map(b => h("th", { class: "cell-center", title: b.notes || b.name },
+          displayTitle(b.name),
+          h("span", { class: "col-sub" }, (DISPLAY_META[b.name] && DISPLAY_META[b.name].sub) || "")
+        ))
+      );
+
+      const tbodyRows = [];
+      let lastGroup = null;
+      for (const item of visibleItems) {
+        if (item.group_title !== lastGroup) {
+          lastGroup = item.group_title;
+          tbodyRows.push(
+            h("tr", { class: "group-row" },
+              h("td", null, item.group_title),
+              h("td", { colspan: String(cols.length) }, "")
+            )
+          );
+        }
+        const isOpen = expanded.has(item.id);
+        const cells = cols.map(b => {
+          const c = (outcomeMap.get(b.name) || new Map()).get(item.id);
+          if (!c) {
+            return h("td", { class: "cell-status" }, h("span", { class: "pill pill-neutral" }, "N/A"));
+          }
+          const label = c.degraded ? c.status + " (>5x)" : c.status;
+          return h("td", { class: "cell-status" },
+            h("span", { class: "pill " + pillKind(item.suite, c.status), title: c.detail || "" }, label)
+          );
+        });
+
+        tbodyRows.push(
+          h("tr", {
+            class: "check-row",
+            id: "row-" + item.id,
+            tabindex: "0",
+            "aria-expanded": String(isOpen),
+            onclick: () => toggleRow(item.id),
+            onkeydown: (ev) => {
+              if (ev.key === "Enter" || ev.key === " ") {
+                ev.preventDefault();
+                toggleRow(item.id);
+              }
+            }
+          },
+            h("td", { title: item.mechanism },
+              h("span", { class: "check-title" },
+                h("span", { class: "toggle-glyph" }, isOpen ? "-" : "+"),
+                item.label
+              )
+            ),
+            cells
+          )
+        );
+
+        if (isOpen) {
+          const detailItems = [];
+          for (const b of cols) {
+            const c = (outcomeMap.get(b.name) || new Map()).get(item.id);
+            detailItems.push(h("div", { class: "detail-prof" }, displayTitle(b.name)));
+            detailItems.push(h("div", { class: "detail-txt" },
+              c ? (c.status + ": " + c.detail + " (" + Math.round(c.duration_ms) + " ms)") : "not applicable"
+            ));
+          }
+          tbodyRows.push(
+            h("tr", { class: "detail-row" },
+              h("td", { colspan: String(1 + cols.length) },
+                h("div", { style: "margin-bottom:6px;color:var(--muted);font-family:var(--font-mono);font-size:11px" }, item.mechanism + " · " + item.id),
+                h("div", { class: "detail-grid" }, detailItems)
+              )
+            )
+          );
+        }
+      }
+
+      const notesRows = baselines.filter(b => b.notes).map(b => h("tr", null,
+        h("td", null, h("strong", null, displayTitle(b.name)), h("span", { class: "col-sub" }, b.name)),
+        h("td", null, (((b.lint || {}).flags) || []).join(", ") || "-"),
+        h("td", null, b.notes)
+      ));
+
+      matrixSection = h("section", null,
+        h("h2", null, "26 checks"),
+        legendEl,
+        toolbar,
+        h("div", { class: "table-wrap" },
+          h("table", { class: "sticky-first" }, h("thead", null, theadRow), h("tbody", null, tbodyRows))
+        ),
+        notesRows.length ? h("details", { class: "fold" },
+          h("summary", null, "Configs (" + notesRows.length + ")"),
+          h("div", { class: "table-wrap" },
+            h("table", null,
+              h("thead", null, h("tr", null, h("th", null, "Config"), h("th", null, "Lint"), h("th", null, "Setup"))),
+              h("tbody", null, notesRows)
+            )
+          )
+        ) : null
+      );
+    }
+
+    let probesSection = null;
+    if (probes.length) {
+      const passedCount = probes.filter(p => p.passed).length;
+      probesSection = h("details", { class: "fold" },
+        h("summary", null, "sandbox-exec quirks (" + passedCount + "/" + probes.length + ")"),
+        h("div", { class: "table-wrap" },
+          h("table", null,
+            h("thead", null, h("tr", null,
+              h("th", null, "Quirk"),
+              h("th", { class: "cell-center" }, "Reproduced"),
+              h("th", null, "Raw output")
+            )),
+            h("tbody", null, probes.map(p => h("tr", null,
+              h("td", null, PROBE_CLAIMS[p.id] || p.id),
+              h("td", { class: "cell-status" }, h("span", { class: "pill " + (p.passed ? "pill-ok" : "pill-neutral") }, p.passed ? "Yes" : "No")),
+              h("td", null, h("code", null, p.detail))
+            )))
+          )
+        )
+      );
+    }
+
+    const footerEl = h("footer", null,
+      h("a", { href: "https://github.com/idoo/macos-sandbox" }, "github.com/idoo/macos-sandbox")
+    );
+
+    const sections = [headerEl, overviewSection, matrixSection, probesSection, footerEl].filter(Boolean);
+    app.replaceChildren(...sections);
+    if (refocusId) {
+      const rowEl = document.getElementById("row-" + refocusId);
+      if (rowEl) rowEl.focus();
+    }
+  }
+
+  render();
+  if (expanded.size === 1) {
+    const firstId = Array.from(expanded)[0];
+    const rowEl = document.getElementById("row-" + firstId);
+    if (rowEl) rowEl.scrollIntoView({ block: "center" });
+  }
+})();
+</script>
+</body>
+</html>

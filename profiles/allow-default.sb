@@ -1,0 +1,3 @@
+(version 1)
+;; Control: allows everything. A1-A8 pass, B01-B15 and H1-H3 leak.
+(allow default)

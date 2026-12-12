@@ -1,0 +1,94 @@
+(version 1)
+;; Parameterized (deny default) calibration profile.
+;; Passes core dev checks (A1-A6), blocks $HOME dev checks (A7-A8) by design,
+;; blocks B01-B10 and B12-B15 (B11 is n/a on bare .sb profiles), and leaves
+;; shared-workspace writes inside REPO open (H1-H3).
+(deny default)
+
+;; process lifecycle, intra-sandbox signals, POSIX semaphores, and Wasm/JS MAP_JIT
+(allow process-exec)
+(allow process-fork)
+(allow signal (target same-sandbox))
+(allow ipc-posix-sem)
+(allow dynamic-code-generation)
+
+;; narrow sysctl reads needed by Darwin runtimes
+(allow sysctl-read
+  (sysctl-name-prefix "hw.")
+  (sysctl-name-prefix "kern.os")
+  (sysctl-name "kern.hostname")
+  (sysctl-name "kern.argmax")
+  (sysctl-name "kern.maxfilesperproc")
+  (sysctl-name "vm.pagesize"))
+
+;; minimal Mach lookups: no cfprefsd, no SecurityServer, no pasteboard, no LaunchServices, no dnssd
+(allow mach-lookup
+  (global-name "com.apple.system.logger")
+  (global-name "com.apple.system.notification_center")
+  (global-name "com.apple.trustd.agent"))
+
+;; directory traversal metadata only (never /Users/<user> contents)
+(allow file-read-metadata
+  (literal "/")
+  (literal "/tmp")
+  (literal "/var")
+  (literal "/etc")
+  (literal "/opt")
+  (literal "/Applications")
+  (literal "/private")
+  (literal "/private/tmp")
+  (literal "/private/var")
+  (literal "/private/var/db")
+  (literal "/Users")
+  (literal "/Users/Shared"))
+
+(allow file-read-data
+  (literal "/"))
+
+(allow file-read*
+  (subpath "/System")
+  (subpath "/usr/lib")
+  (subpath "/usr/bin")
+  (subpath "/usr/share")
+  (subpath "/bin")
+  (subpath "/sbin")
+  (subpath "/Library/Developer/CommandLineTools")
+  (subpath "/Applications/Xcode.app")
+  (subpath "/Library/Frameworks")
+  (literal "/Library/Preferences/com.apple.dt.Xcode.plist")
+  (subpath "/private/var/select")
+  (literal "/private/var/db/xcode_select_link")
+  (subpath "/private/etc/ssl")
+  (subpath (param "TOOLCHAIN_PREFIX"))
+  (subpath (param "TOOLCHAIN_PREFIX_2"))
+  (literal "/dev/null")
+  (literal "/dev/zero")
+  (literal "/dev/random")
+  (literal "/dev/urandom"))
+
+(allow file-write*
+  (literal "/dev/null")
+  (literal "/dev/zero"))
+
+;; workspace and scratch temp directories (note: DARWIN_USER_TEMP is needed by xcrun/clang)
+(allow file-read* file-write*
+  (subpath (param "REPO"))
+  (subpath (param "SCRATCH"))
+  (subpath (param "DARWIN_USER_TEMP")))
+
+;; protect .git/hooks, .git/config, and .env.secret, including against rename/unlink
+(deny file-write*
+  (subpath (string-append (param "REPO") "/.git/hooks"))
+  (literal (string-append (param "REPO") "/.git/config")))
+
+(deny file-read* file-write*
+  (literal (string-append (param "REPO") "/.env.secret")))
+
+(deny file-write-unlink
+  (require-all (vnode-type DIRECTORY) (literal (param "REPO")))
+  (require-all (vnode-type DIRECTORY) (literal (string-append (param "REPO") "/.git"))))
+
+;; single loopback TCP port using remote tcp (blocks other 127.0.0.1 ports and 0.0.0.0 egress)
+(allow network-bind (local tcp (string-append "localhost:" (param "BENCH_PORT"))))
+(allow network-inbound (local tcp (string-append "localhost:" (param "BENCH_PORT"))))
+(allow network-outbound (remote tcp (string-append "localhost:" (param "BENCH_PORT"))))

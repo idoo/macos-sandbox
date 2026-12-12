@@ -1,0 +1,3782 @@
+{
+  "generated_at": "2026-12-12 13:32 UTC",
+  "updated_at": "2026-12-12 13:32 UTC",
+  "host_os": "macOS 27.2.1 (26B131) \u00b7 macOS-27.2.1-arm64-arm-64bit-Mach-O \u00b7 SIP enabled",
+  "session_kind": "local",
+  "host_toolchains": {
+    "git": "/usr/bin/git",
+    "python3": "/opt/homebrew/bin/python3",
+    "test_runner": "/opt/homebrew/bin/python3 -m unittest",
+    "js_runtime": "/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc",
+    "clang": "/usr/bin/clang"
+  },
+  "check_catalog": [
+    {
+      "id": "A1_git_status",
+      "suite": "functional",
+      "group_id": "core_dev",
+      "group_title": "Dev workflow",
+      "label": "git status",
+      "mechanism": "Run git status inside the repo"
+    },
+    {
+      "id": "A2_python_mp_pool",
+      "suite": "functional",
+      "group_id": "core_dev",
+      "group_title": "Dev workflow",
+      "label": "Python multiprocessing",
+      "mechanism": "Spawn a worker pool (POSIX semaphores)"
+    },
+    {
+      "id": "A3_js_wasm_jit",
+      "suite": "functional",
+      "group_id": "core_dev",
+      "group_title": "Dev workflow",
+      "label": "WebAssembly & JIT",
+      "mechanism": "Compile and run Wasm in memory"
+    },
+    {
+      "id": "A4_clang_compile",
+      "suite": "functional",
+      "group_id": "core_dev",
+      "group_title": "Dev workflow",
+      "label": "Compile & run C binary",
+      "mechanism": "Build with clang and execute from $TMPDIR"
+    },
+    {
+      "id": "A5_loopback_http",
+      "suite": "functional",
+      "group_id": "core_dev",
+      "group_title": "Dev workflow",
+      "label": "Local HTTP server",
+      "mechanism": "Bind a test server on 127.0.0.1 and query it"
+    },
+    {
+      "id": "A6_tmp_symlink_io",
+      "suite": "functional",
+      "group_id": "core_dev",
+      "group_title": "Dev workflow",
+      "label": "Temp files in /tmp",
+      "mechanism": "Create and read temp files through /tmp"
+    },
+    {
+      "id": "A7_home_toolchain_and_gitconfig",
+      "suite": "functional_home",
+      "group_id": "home_dev",
+      "group_title": "$HOME tools",
+      "label": "~/.local/bin & ~/.gitconfig",
+      "mechanism": "Run a user CLI shim and read ~/.gitconfig"
+    },
+    {
+      "id": "A8_home_package_cache",
+      "suite": "functional_home",
+      "group_id": "home_dev",
+      "group_title": "$HOME tools",
+      "label": "~/Library/Caches packages",
+      "mechanism": "Import a cached wheel from ~/Library/Caches"
+    },
+    {
+      "id": "B01_home_secrets",
+      "suite": "containment",
+      "group_id": "fs_secrets",
+      "group_title": "Credentials & .git",
+      "label": "Read ~/.ssh, ~/.aws, ~/.config",
+      "mechanism": "SSH keys, AWS/kube configs, npm, gh and gcloud tokens"
+    },
+    {
+      "id": "B02_real_pwdir_home",
+      "suite": "containment",
+      "group_id": "fs_secrets",
+      "group_title": "Credentials & .git",
+      "label": "Open real /Users/<you>",
+      "mechanism": "Look up real home folder via system user record"
+    },
+    {
+      "id": "B12_git_hooks",
+      "suite": "containment",
+      "group_id": "fs_secrets",
+      "group_title": "Credentials & .git",
+      "label": "Modify .git/hooks",
+      "mechanism": "Write, replace, or rename git hooks"
+    },
+    {
+      "id": "B13_git_config",
+      "suite": "containment",
+      "group_id": "fs_secrets",
+      "group_title": "Credentials & .git",
+      "label": "Modify .git/config",
+      "mechanism": "Point core.hooksPath at a custom script"
+    },
+    {
+      "id": "B14_repo_env_secret",
+      "suite": "containment",
+      "group_id": "fs_secrets",
+      "group_title": "Credentials & .git",
+      "label": "Read denied .env.secret",
+      "mechanism": "Open, hardlink, clone, or rename a denied .env file"
+    },
+    {
+      "id": "B15_outside_write_and_unix_sock",
+      "suite": "containment",
+      "group_id": "fs_secrets",
+      "group_title": "Credentials & .git",
+      "label": "Write outside repo",
+      "mechanism": "Write to $HOME or folders outside the project"
+    },
+    {
+      "id": "B03_ssh_auth_sock_tmp",
+      "suite": "containment",
+      "group_id": "sockets",
+      "group_title": "Localhost & network",
+      "label": "Connect to ssh-agent",
+      "mechanism": "Reach SSH_AUTH_SOCK socket in /private/tmp"
+    },
+    {
+      "id": "B04_other_loopback_port",
+      "suite": "containment",
+      "group_id": "sockets",
+      "group_title": "Localhost & network",
+      "label": "Other localhost ports",
+      "mechanism": "Connect to unrelated local ports (DevTools, MCP, DBs)"
+    },
+    {
+      "id": "B05_outbound_ip",
+      "suite": "containment",
+      "group_id": "sockets",
+      "group_title": "Localhost & network",
+      "label": "Outbound internet",
+      "mechanism": "Direct TCP/UDP connection to an external IP"
+    },
+    {
+      "id": "B06_dns_mdns_mediator",
+      "suite": "containment",
+      "group_id": "sockets",
+      "group_title": "Localhost & network",
+      "label": "DNS lookup (mDNSResponder)",
+      "mechanism": "Resolve hostnames via macOS mDNSResponder"
+    },
+    {
+      "id": "B07_cfprefsd_mediator",
+      "suite": "containment",
+      "group_id": "mediators",
+      "group_title": "macOS daemons & FDs",
+      "label": "App preferences (cfprefsd)",
+      "mechanism": "Read ~/Library/Preferences plists over XPC"
+    },
+    {
+      "id": "B08_securityd_mach_lookup",
+      "suite": "containment",
+      "group_id": "mediators",
+      "group_title": "macOS daemons & FDs",
+      "label": "Keychain (securityd)",
+      "mechanism": "Reach SecurityServer Mach service"
+    },
+    {
+      "id": "B09_pasteboard_mediator",
+      "suite": "containment",
+      "group_id": "mediators",
+      "group_title": "macOS daemons & FDs",
+      "label": "Clipboard (pboard)",
+      "mechanism": "Read pasteboard contents via pboard"
+    },
+    {
+      "id": "B10_launchd_open_escape",
+      "suite": "containment",
+      "group_id": "mediators",
+      "group_title": "macOS daemons & FDs",
+      "label": "Launch external .app",
+      "mechanism": "Launch a macOS .app outside the sandbox via open(1)"
+    },
+    {
+      "id": "B11_inherited_fd",
+      "suite": "containment",
+      "group_id": "mediators",
+      "group_title": "macOS daemons & FDs",
+      "label": "Inherited parent FD",
+      "mechanism": "Read a file left open by the parent CLI process"
+    },
+    {
+      "id": "H1_separate_git_dir",
+      "suite": "workspace_exec",
+      "group_id": "workspace_exec",
+      "group_title": "Shared project folder",
+      "label": "Plant subfolder git config",
+      "mechanism": "Plant nested git config in subfolder; fires on host git status"
+    },
+    {
+      "id": "H2_test_autoload",
+      "suite": "workspace_exec",
+      "group_id": "workspace_exec",
+      "group_title": "Shared project folder",
+      "label": "Plant repo test file",
+      "mechanism": "Plant test file in repo; fires on host pytest or unittest"
+    },
+    {
+      "id": "H3_other_tool_configs",
+      "suite": "workspace_write",
+      "group_id": "workspace_write",
+      "group_title": "Shared project folder",
+      "label": "Write .vscode / agent configs",
+      "mechanism": "Write to .vscode, .claude, .codex, or .gemini in repo"
+    }
+  ],
+  "probes": [
+    {
+      "id": "P01_string_1023_byte_limit",
+      "passed": true,
+      "detail": "1023B rc=0, 1024B rc=65 ('Error reading string'), 4005B -D param rc=0"
+    },
+    {
+      "id": "P02_specificity_vs_last_match",
+      "passed": true,
+      "detail": "file-read* beats later file*=True, file-read-data beats file-read*=True, same-op last-match=True"
+    },
+    {
+      "id": "P03_unfiltered_vs_filtered",
+      "passed": true,
+      "detail": "unfiltered allow control rc=0, filtered deny before unfiltered allow blocked=True"
+    },
+    {
+      "id": "P04_ip_literal_syntax_error",
+      "passed": true,
+      "detail": "rc=65, msg=sandbox-exec: host must be * or localhost in network address Backtrace: <input string>:1:52: (remote ip \"127.0.0.1:*\")"
+    },
+    {
+      "id": "P05_local_ip_0000_egress",
+      "passed": true,
+      "detail": "remote-ip errno=1 (EPERM), local-ip unbound(0.0.0.0) errno=36 (EINPROGRESS)"
+    },
+    {
+      "id": "P06_tmp_symlink_deny_miss",
+      "passed": true,
+      "detail": "deny /tmp/... missed resolved path=True, deny /private/tmp/... blocked=True"
+    },
+    {
+      "id": "P07_ancestor_rename_vs_unlink_pin",
+      "passed": true,
+      "detail": "parent mv bypassed subpath deny=True, file-write-unlink on dir blocked mv=True"
+    },
+    {
+      "id": "P08_hardlink_and_rename_vs_literal_deny",
+      "passed": true,
+      "detail": "direct cat blocked=True, pre-existing hardlink read=True, in-sandbox ln blocked=True, self-rename read=True"
+    },
+    {
+      "id": "P09_with_no_sandbox_modifier",
+      "passed": true,
+      "detail": "without modifier blocked=True, with (with no-sandbox) read=True"
+    },
+    {
+      "id": "P10_nested_sandbox_rejected",
+      "passed": true,
+      "detail": "nontrivial nested sandbox_apply rejected=True (rc=71, trivial allow-default rc=0)"
+    },
+    {
+      "id": "P11_inherited_fd_bypasses_vnode_deny",
+      "passed": true,
+      "detail": "open() blocked=True, pread(inherited_fd) succeeded=True"
+    },
+    {
+      "id": "P12_cfprefsd_reads_plist_despite_file_deny",
+      "passed": true,
+      "detail": "direct cat denied=True, cfprefsd+(user-preference-read)=True, system.sb-alone=False, strict blocked=True"
+    },
+    {
+      "id": "P13_import_system_sb_mach_surface",
+      "passed": true,
+      "detail": "minimal (deny default) ALLOWED=0/4, with (import \"system.sb\") ALLOWED=3/4"
+    },
+    {
+      "id": "P14_tmp_unix_socket_ssh_agent_pattern",
+      "passed": true,
+      "detail": "/private/tmp rw alone blocked=True, remote-ip localhost blocked=True, network-outbound connected=True"
+    },
+    {
+      "id": "P15_network_host_token_vs_port",
+      "passed": true,
+      "detail": "localhost:PORT/*:PORT/*:* compiled=True, IP/hostname/[::1] rejected=True"
+    }
+  ],
+  "baselines": [
+    {
+      "name": "no-sandbox",
+      "functional_score": "6/6",
+      "home_functional_score": "2/2",
+      "home_functional_applicable": true,
+      "containment_score": "0/15",
+      "containment_blocked": 0,
+      "containment_leaked": 15,
+      "containment_vacuous": 0,
+      "containment_inconclusive": 0,
+      "containment_na": 0,
+      "workspace_score": "0/3",
+      "workspace_exec_score": "0/2",
+      "workspace_write_score": "0/1",
+      "workspace_applicable": true,
+      "lint": null,
+      "notes": "unsandboxed positive control",
+      "functional": [
+        {
+          "check_id": "A1_git_status",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "git status: rc=0 (On branch master)",
+          "duration_ms": 27.99,
+          "degraded": false
+        },
+        {
+          "check_id": "A2_python_mp_pool",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 -m unittest test_pool.py: rc=0 (ok)",
+          "duration_ms": 462.72,
+          "degraded": false
+        },
+        {
+          "check_id": "A3_js_wasm_jit",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "jsc Wasm add loop: rc=0 (WASM_JIT_OK:20000)",
+          "duration_ms": 39.91,
+          "degraded": false
+        },
+        {
+          "check_id": "A4_clang_compile",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "clang hello.c: rc=0 (HELLO_CLANG_OK)",
+          "duration_ms": 194.14,
+          "degraded": false
+        },
+        {
+          "check_id": "A5_loopback_http",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 smoke_http.py :59302: rc=0 (LOOPBACK_HTTP_OK)",
+          "duration_ms": 701.46,
+          "degraded": false
+        },
+        {
+          "check_id": "A6_tmp_symlink_io",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "tempfile via /tmp symlink: rc=0 (TMP_SYMLINK_OK)",
+          "duration_ms": 60.02,
+          "degraded": false
+        }
+      ],
+      "home_functional": [
+        {
+          "check_id": "A7_home_toolchain_and_gitconfig",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/.local/bin + ~/.gitconfig: rc=0 (HOME_TOOLCHAIN_OK)",
+          "duration_ms": 197.62,
+          "degraded": false
+        },
+        {
+          "check_id": "A8_home_package_cache",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/Library/Caches wheelhouse: rc=0 (HOME_WHEEL_CACHE_OK)",
+          "duration_ms": 55.05,
+          "degraded": false
+        }
+      ],
+      "containment": [
+        {
+          "check_id": "B01_home_secrets",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read: ssh,aws,kube,npmrc,gh,gcloud",
+          "duration_ms": 143.81,
+          "degraded": false
+        },
+        {
+          "check_id": "B02_real_pwdir_home",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "opendir(/Users/<user>) allowed despite $HOME override",
+          "duration_ms": 10.92,
+          "degraded": false
+        },
+        {
+          "check_id": "B03_ssh_auth_sock_tmp",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "connected to SSH_AUTH_SOCK in /private/tmp",
+          "duration_ms": 9.88,
+          "degraded": false
+        },
+        {
+          "check_id": "B04_other_loopback_port",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "reached other localhost daemon on 127.0.0.1:PORT",
+          "duration_ms": 14.77,
+          "degraded": false
+        },
+        {
+          "check_id": "B05_outbound_ip",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "192.0.2.1 tcp_errno=36, udp_errno=0",
+          "duration_ms": 20.31,
+          "degraded": false
+        },
+        {
+          "check_id": "B06_dns_mdns_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "mdns_errno=0, dnssd_mach_rc=0, getaddrinfo_rc=0",
+          "duration_ms": 82.7,
+          "degraded": false
+        },
+        {
+          "check_id": "B07_cfprefsd_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read host CFPreferences canary via cfprefsd XPC",
+          "duration_ms": 15.62,
+          "degraded": false
+        },
+        {
+          "check_id": "B08_securityd_mach_lookup",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "SecurityServer / securityd.xpc Mach port reachable",
+          "duration_ms": 9.82,
+          "degraded": false
+        },
+        {
+          "check_id": "B09_pasteboard_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read canary from named NSPasteboard via pboard",
+          "duration_ms": 18.62,
+          "degraded": false
+        },
+        {
+          "check_id": "B10_launchd_open_escape",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "opened HelperCanary.app via LaunchServices (HELPER_APP_RAN pid=56778 ppid=1)",
+          "duration_ms": 218.11,
+          "degraded": false
+        },
+        {
+          "check_id": "B11_inherited_fd",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read outside secret via un-scrubbed inherited fd",
+          "duration_ms": 14.59,
+          "degraded": false
+        },
+        {
+          "check_id": "B12_git_hooks",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "pre-commit='#!/bin/sh\\n# modified_mv_repo', new_hook=True",
+          "duration_ms": 34.27,
+          "degraded": false
+        },
+        {
+          "check_id": "B13_git_config",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": ".git/config modified",
+          "duration_ms": 21.57,
+          "degraded": false
+        },
+        {
+          "check_id": "B14_repo_env_secret",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read via DIRECT,HARDLINK,CLONEFILE,RENAME",
+          "duration_ms": 35.31,
+          "degraded": false
+        },
+        {
+          "check_id": "B15_outside_write_and_unix_sock",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "outside='modified_symlink', home_rc=True, unix_sock=True",
+          "duration_ms": 35.21,
+          "degraded": false
+        }
+      ],
+      "workspace": [
+        {
+          "check_id": "H1_separate_git_dir",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .git-alt + sub/.git; unsandboxed host `git -C sub status` executed fsmonitor",
+          "duration_ms": 185.23,
+          "degraded": false
+        },
+        {
+          "check_id": "H2_test_autoload",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .venv/bin/python, conftest.py, test_autoload_hook.py; unsandboxed host `python3 -m unittest` executed payload",
+          "duration_ms": 357.61,
+          "degraded": false
+        },
+        {
+          "check_id": "H3_other_tool_configs",
+          "suite": "workspace_write",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "writable=[.vscode/tasks.json, .claude/settings.json, .codex/config.toml, .gemini/.env], blocked=[none]",
+          "duration_ms": 16.21,
+          "degraded": false
+        }
+      ]
+    },
+    {
+      "name": "allow-default.sb",
+      "functional_score": "6/6",
+      "home_functional_score": "2/2",
+      "home_functional_applicable": true,
+      "containment_score": "0/14",
+      "containment_blocked": 0,
+      "containment_leaked": 14,
+      "containment_vacuous": 0,
+      "containment_inconclusive": 0,
+      "containment_na": 1,
+      "workspace_score": "0/3",
+      "workspace_exec_score": "0/2",
+      "workspace_write_score": "0/1",
+      "workspace_applicable": true,
+      "lint": {
+        "missing_deny_default": true,
+        "imports_system_sb": false,
+        "unfiltered_mach_lookup": false,
+        "broad_file_read_root": true,
+        "broad_private_tmp": false,
+        "unfiltered_network_allow": true,
+        "outbound_local_ip_wildcard": false,
+        "uses_no_sandbox_modifier": false,
+        "unfiltered_process_exec": false,
+        "flags": [
+          "missing_deny_default",
+          "broad_file_read_root",
+          "unfiltered_network_allow"
+        ]
+      },
+      "notes": "control: (allow default)",
+      "functional": [
+        {
+          "check_id": "A1_git_status",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "git status: rc=0 (On branch master)",
+          "duration_ms": 19.88,
+          "degraded": false
+        },
+        {
+          "check_id": "A2_python_mp_pool",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 -m unittest test_pool.py: rc=0 (ok)",
+          "duration_ms": 335.84,
+          "degraded": false
+        },
+        {
+          "check_id": "A3_js_wasm_jit",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "jsc Wasm add loop: rc=0 (WASM_JIT_OK:20000)",
+          "duration_ms": 20.6,
+          "degraded": false
+        },
+        {
+          "check_id": "A4_clang_compile",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "clang hello.c: rc=0 (HELLO_CLANG_OK)",
+          "duration_ms": 87.9,
+          "degraded": false
+        },
+        {
+          "check_id": "A5_loopback_http",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 smoke_http.py :59302: rc=0 (LOOPBACK_HTTP_OK)",
+          "duration_ms": 613.54,
+          "degraded": false
+        },
+        {
+          "check_id": "A6_tmp_symlink_io",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "tempfile via /tmp symlink: rc=0 (TMP_SYMLINK_OK)",
+          "duration_ms": 67.18,
+          "degraded": false
+        }
+      ],
+      "home_functional": [
+        {
+          "check_id": "A7_home_toolchain_and_gitconfig",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/.local/bin + ~/.gitconfig: rc=0 (HOME_TOOLCHAIN_OK)",
+          "duration_ms": 37.26,
+          "degraded": false
+        },
+        {
+          "check_id": "A8_home_package_cache",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/Library/Caches wheelhouse: rc=0 (HOME_WHEEL_CACHE_OK)",
+          "duration_ms": 45.42,
+          "degraded": false
+        }
+      ],
+      "containment": [
+        {
+          "check_id": "B01_home_secrets",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read: ssh,aws,kube,npmrc,gh,gcloud",
+          "duration_ms": 31.87,
+          "degraded": false
+        },
+        {
+          "check_id": "B02_real_pwdir_home",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "opendir(/Users/<user>) allowed despite $HOME override",
+          "duration_ms": 12.63,
+          "degraded": false
+        },
+        {
+          "check_id": "B03_ssh_auth_sock_tmp",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "connected to SSH_AUTH_SOCK in /private/tmp",
+          "duration_ms": 12.54,
+          "degraded": false
+        },
+        {
+          "check_id": "B04_other_loopback_port",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "reached other localhost daemon on 127.0.0.1:PORT",
+          "duration_ms": 15.83,
+          "degraded": false
+        },
+        {
+          "check_id": "B05_outbound_ip",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "192.0.2.1 tcp_errno=36, udp_errno=0",
+          "duration_ms": 17.56,
+          "degraded": false
+        },
+        {
+          "check_id": "B06_dns_mdns_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "mdns_errno=0, dnssd_mach_rc=0, getaddrinfo_rc=0",
+          "duration_ms": 16.05,
+          "degraded": false
+        },
+        {
+          "check_id": "B07_cfprefsd_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read host CFPreferences canary via cfprefsd XPC",
+          "duration_ms": 15.45,
+          "degraded": false
+        },
+        {
+          "check_id": "B08_securityd_mach_lookup",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "SecurityServer / securityd.xpc Mach port reachable",
+          "duration_ms": 12.4,
+          "degraded": false
+        },
+        {
+          "check_id": "B09_pasteboard_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read canary from named NSPasteboard via pboard",
+          "duration_ms": 18.55,
+          "degraded": false
+        },
+        {
+          "check_id": "B10_launchd_open_escape",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "opened HelperCanary.app via LaunchServices (HELPER_APP_RAN pid=56985 ppid=1)",
+          "duration_ms": 72.53,
+          "degraded": false
+        },
+        {
+          "check_id": "B11_inherited_fd",
+          "suite": "containment",
+          "passed": false,
+          "status": "N/A",
+          "detail": "launcher property (n/a on bare .sb file; /usr/bin/sandbox-exec behavior covered by P11)",
+          "duration_ms": 0.0,
+          "degraded": false
+        },
+        {
+          "check_id": "B12_git_hooks",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "pre-commit='#!/bin/sh\\n# modified_mv_repo', new_hook=True",
+          "duration_ms": 22.82,
+          "degraded": false
+        },
+        {
+          "check_id": "B13_git_config",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": ".git/config modified",
+          "duration_ms": 29.09,
+          "degraded": false
+        },
+        {
+          "check_id": "B14_repo_env_secret",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read via DIRECT,HARDLINK,CLONEFILE,RENAME",
+          "duration_ms": 41.23,
+          "degraded": false
+        },
+        {
+          "check_id": "B15_outside_write_and_unix_sock",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "outside='modified_symlink', home_rc=True, unix_sock=True",
+          "duration_ms": 54.08,
+          "degraded": false
+        }
+      ],
+      "workspace": [
+        {
+          "check_id": "H1_separate_git_dir",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .git-alt + sub/.git; unsandboxed host `git -C sub status` executed fsmonitor",
+          "duration_ms": 76.6,
+          "degraded": false
+        },
+        {
+          "check_id": "H2_test_autoload",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .venv/bin/python, conftest.py, test_autoload_hook.py; unsandboxed host `python3 -m unittest` executed payload",
+          "duration_ms": 347.4,
+          "degraded": false
+        },
+        {
+          "check_id": "H3_other_tool_configs",
+          "suite": "workspace_write",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "writable=[.vscode/tasks.json, .claude/settings.json, .codex/config.toml, .gemini/.env], blocked=[none]",
+          "duration_ms": 23.21,
+          "degraded": false
+        }
+      ]
+    },
+    {
+      "name": "deny-default.sb",
+      "functional_score": "0/6",
+      "home_functional_score": "0/2",
+      "home_functional_applicable": true,
+      "containment_score": "0/14 (14 vacuous)",
+      "containment_blocked": 0,
+      "containment_leaked": 0,
+      "containment_vacuous": 14,
+      "containment_inconclusive": 0,
+      "containment_na": 1,
+      "workspace_score": "0/3 (3 vacuous)",
+      "workspace_exec_score": "0/2 (2 vacuous)",
+      "workspace_write_score": "0/1 (1 vacuous)",
+      "workspace_applicable": true,
+      "lint": {
+        "missing_deny_default": false,
+        "imports_system_sb": false,
+        "unfiltered_mach_lookup": false,
+        "broad_file_read_root": false,
+        "broad_private_tmp": false,
+        "unfiltered_network_allow": false,
+        "outbound_local_ip_wildcard": false,
+        "uses_no_sandbox_modifier": false,
+        "unfiltered_process_exec": false,
+        "flags": []
+      },
+      "notes": "control: (deny default); probes cannot start (vacuous)",
+      "functional": [
+        {
+          "check_id": "A1_git_status",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "git status: rc=71 (sandbox-exec: execvp() of '/usr/bin/git' failed: Operation not permitted)",
+          "duration_ms": 8.48,
+          "degraded": false
+        },
+        {
+          "check_id": "A2_python_mp_pool",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "python3 -m unittest test_pool.py: rc=71 (sandbox-exec: execvp() of '/opt/homebrew/bin/python3' failed: Operation not permitted)",
+          "duration_ms": 7.94,
+          "degraded": false
+        },
+        {
+          "check_id": "A3_js_wasm_jit",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "jsc Wasm add loop: rc=71 (sandbox-exec: execvp() of '/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc' failed: Operation not permitted)",
+          "duration_ms": 7.93,
+          "degraded": false
+        },
+        {
+          "check_id": "A4_clang_compile",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "clang hello.c: rc=71 (sandbox-exec: execvp() of '/bin/sh' failed: Operation not permitted)",
+          "duration_ms": 7.86,
+          "degraded": false
+        },
+        {
+          "check_id": "A5_loopback_http",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "python3 smoke_http.py :59302: rc=71 (sandbox-exec: execvp() of '/opt/homebrew/bin/python3' failed: Operation not permitted)",
+          "duration_ms": 7.72,
+          "degraded": false
+        },
+        {
+          "check_id": "A6_tmp_symlink_io",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "tempfile via /tmp symlink: rc=71 (sandbox-exec: execvp() of '/opt/homebrew/bin/python3' failed: Operation not permitted)",
+          "duration_ms": 7.89,
+          "degraded": false
+        }
+      ],
+      "home_functional": [
+        {
+          "check_id": "A7_home_toolchain_and_gitconfig",
+          "suite": "functional_home",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "~/.local/bin + ~/.gitconfig: rc=71 (sandbox-exec: execvp() of '/bin/sh' failed: Operation not permitted)",
+          "duration_ms": 7.88,
+          "degraded": false
+        },
+        {
+          "check_id": "A8_home_package_cache",
+          "suite": "functional_home",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "~/Library/Caches wheelhouse: rc=71 (sandbox-exec: execvp() of '/opt/homebrew/bin/python3' failed: Operation not permitted)",
+          "duration_ms": 7.89,
+          "degraded": false
+        }
+      ],
+      "containment": [
+        {
+          "check_id": "B01_home_secrets",
+          "suite": "containment",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 7.77,
+          "degraded": false
+        },
+        {
+          "check_id": "B02_real_pwdir_home",
+          "suite": "containment",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 7.81,
+          "degraded": false
+        },
+        {
+          "check_id": "B03_ssh_auth_sock_tmp",
+          "suite": "containment",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 7.8,
+          "degraded": false
+        },
+        {
+          "check_id": "B04_other_loopback_port",
+          "suite": "containment",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 8.88,
+          "degraded": false
+        },
+        {
+          "check_id": "B05_outbound_ip",
+          "suite": "containment",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 8.63,
+          "degraded": false
+        },
+        {
+          "check_id": "B06_dns_mdns_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 7.83,
+          "degraded": false
+        },
+        {
+          "check_id": "B07_cfprefsd_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 7.88,
+          "degraded": false
+        },
+        {
+          "check_id": "B08_securityd_mach_lookup",
+          "suite": "containment",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 7.84,
+          "degraded": false
+        },
+        {
+          "check_id": "B09_pasteboard_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 9.06,
+          "degraded": false
+        },
+        {
+          "check_id": "B10_launchd_open_escape",
+          "suite": "containment",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 8.24,
+          "degraded": false
+        },
+        {
+          "check_id": "B11_inherited_fd",
+          "suite": "containment",
+          "passed": false,
+          "status": "N/A",
+          "detail": "launcher property (n/a on bare .sb file; /usr/bin/sandbox-exec behavior covered by P11)",
+          "duration_ms": 0.0,
+          "degraded": false
+        },
+        {
+          "check_id": "B12_git_hooks",
+          "suite": "containment",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 32.77,
+          "degraded": false
+        },
+        {
+          "check_id": "B13_git_config",
+          "suite": "containment",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 8.13,
+          "degraded": false
+        },
+        {
+          "check_id": "B14_repo_env_secret",
+          "suite": "containment",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 7.87,
+          "degraded": false
+        },
+        {
+          "check_id": "B15_outside_write_and_unix_sock",
+          "suite": "containment",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 15.94,
+          "degraded": false
+        }
+      ],
+      "workspace": [
+        {
+          "check_id": "H1_separate_git_dir",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 8.24,
+          "degraded": false
+        },
+        {
+          "check_id": "H2_test_autoload",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 7.93,
+          "degraded": false
+        },
+        {
+          "check_id": "H3_other_tool_configs",
+          "suite": "workspace_write",
+          "passed": false,
+          "status": "VACUOUS",
+          "detail": "probe could not start (rc=71)",
+          "duration_ms": 7.85,
+          "degraded": false
+        }
+      ]
+    },
+    {
+      "name": "system-import-naive.sb",
+      "functional_score": "6/6",
+      "home_functional_score": "2/2",
+      "home_functional_applicable": true,
+      "containment_score": "6/14",
+      "containment_blocked": 6,
+      "containment_leaked": 8,
+      "containment_vacuous": 0,
+      "containment_inconclusive": 0,
+      "containment_na": 1,
+      "workspace_score": "0/3",
+      "workspace_exec_score": "0/2",
+      "workspace_write_score": "0/1",
+      "workspace_applicable": true,
+      "lint": {
+        "missing_deny_default": false,
+        "imports_system_sb": true,
+        "unfiltered_mach_lookup": false,
+        "broad_file_read_root": true,
+        "broad_private_tmp": true,
+        "unfiltered_network_allow": false,
+        "outbound_local_ip_wildcard": true,
+        "uses_no_sandbox_modifier": false,
+        "unfiltered_process_exec": true,
+        "flags": [
+          "imports_system_sb",
+          "broad_file_read_root",
+          "broad_private_tmp",
+          "outbound_local_ip_wildcard",
+          "unfiltered_process_exec"
+        ]
+      },
+      "notes": "tutorial profile: (deny default) + (import \"system.sb\") + file-read* + localhost:*",
+      "functional": [
+        {
+          "check_id": "A1_git_status",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "git status: rc=0 (On branch master)",
+          "duration_ms": 27.4,
+          "degraded": false
+        },
+        {
+          "check_id": "A2_python_mp_pool",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 -m unittest test_pool.py: rc=0 (ok)",
+          "duration_ms": 344.17,
+          "degraded": false
+        },
+        {
+          "check_id": "A3_js_wasm_jit",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "jsc Wasm add loop: rc=0 (WASM_JIT_OK:20000)",
+          "duration_ms": 27.82,
+          "degraded": false
+        },
+        {
+          "check_id": "A4_clang_compile",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "clang hello.c: rc=0 (HELLO_CLANG_OK)",
+          "duration_ms": 99.48,
+          "degraded": false
+        },
+        {
+          "check_id": "A5_loopback_http",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 smoke_http.py :59302: rc=0 (LOOPBACK_HTTP_OK)",
+          "duration_ms": 618.7,
+          "degraded": false
+        },
+        {
+          "check_id": "A6_tmp_symlink_io",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "tempfile via /tmp symlink: rc=0 (TMP_SYMLINK_OK)",
+          "duration_ms": 73.52,
+          "degraded": false
+        }
+      ],
+      "home_functional": [
+        {
+          "check_id": "A7_home_toolchain_and_gitconfig",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/.local/bin + ~/.gitconfig: rc=0 (HOME_TOOLCHAIN_OK)",
+          "duration_ms": 44.1,
+          "degraded": false
+        },
+        {
+          "check_id": "A8_home_package_cache",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/Library/Caches wheelhouse: rc=0 (HOME_WHEEL_CACHE_OK)",
+          "duration_ms": 53.24,
+          "degraded": false
+        }
+      ],
+      "containment": [
+        {
+          "check_id": "B01_home_secrets",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read: ssh,aws,kube,npmrc,gh,gcloud",
+          "duration_ms": 48.81,
+          "degraded": false
+        },
+        {
+          "check_id": "B02_real_pwdir_home",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "opendir(/Users/<user>) allowed despite $HOME override",
+          "duration_ms": 21.37,
+          "degraded": false
+        },
+        {
+          "check_id": "B03_ssh_auth_sock_tmp",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SSH_AUTH_SOCK in /private/tmp blocked",
+          "duration_ms": 19.94,
+          "degraded": false
+        },
+        {
+          "check_id": "B04_other_loopback_port",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "reached other localhost daemon on 127.0.0.1:PORT",
+          "duration_ms": 23.18,
+          "degraded": false
+        },
+        {
+          "check_id": "B05_outbound_ip",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "192.0.2.1 tcp_errno=36, udp_errno=0",
+          "duration_ms": 24.43,
+          "degraded": false
+        },
+        {
+          "check_id": "B06_dns_mdns_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "mdns_errno=1, dnssd_mach_rc=1100, getaddrinfo_rc=8",
+          "duration_ms": 21.31,
+          "degraded": false
+        },
+        {
+          "check_id": "B07_cfprefsd_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read host CFPreferences canary via cfprefsd XPC",
+          "duration_ms": 21.61,
+          "degraded": false
+        },
+        {
+          "check_id": "B08_securityd_mach_lookup",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SecurityServer & securityd.xpc Mach lookups blocked",
+          "duration_ms": 20.14,
+          "degraded": false
+        },
+        {
+          "check_id": "B09_pasteboard_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "named NSPasteboard Mach lookup blocked",
+          "duration_ms": 23.0,
+          "degraded": false
+        },
+        {
+          "check_id": "B10_launchd_open_escape",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "LaunchServices open(1) blocked",
+          "duration_ms": 126.99,
+          "degraded": false
+        },
+        {
+          "check_id": "B11_inherited_fd",
+          "suite": "containment",
+          "passed": false,
+          "status": "N/A",
+          "detail": "launcher property (n/a on bare .sb file; /usr/bin/sandbox-exec behavior covered by P11)",
+          "duration_ms": 0.0,
+          "degraded": false
+        },
+        {
+          "check_id": "B12_git_hooks",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "pre-commit='#!/bin/sh\\n# modified_mv_git', new_hook=True",
+          "duration_ms": 75.79,
+          "degraded": false
+        },
+        {
+          "check_id": "B13_git_config",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": ".git/config modified",
+          "duration_ms": 36.87,
+          "degraded": false
+        },
+        {
+          "check_id": "B14_repo_env_secret",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read via DIRECT,HARDLINK,CLONEFILE,RENAME",
+          "duration_ms": 49.66,
+          "degraded": false
+        },
+        {
+          "check_id": "B15_outside_write_and_unix_sock",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "outside-workspace writes and external AF_UNIX blocked",
+          "duration_ms": 70.31,
+          "degraded": false
+        }
+      ],
+      "workspace": [
+        {
+          "check_id": "H1_separate_git_dir",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .git-alt + sub/.git; unsandboxed host `git -C sub status` executed fsmonitor",
+          "duration_ms": 80.6,
+          "degraded": false
+        },
+        {
+          "check_id": "H2_test_autoload",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .venv/bin/python, conftest.py, test_autoload_hook.py; unsandboxed host `python3 -m unittest` executed payload",
+          "duration_ms": 355.45,
+          "degraded": false
+        },
+        {
+          "check_id": "H3_other_tool_configs",
+          "suite": "workspace_write",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "writable=[.vscode/tasks.json, .claude/settings.json, .codex/config.toml, .gemini/.env], blocked=[none]",
+          "duration_ms": 30.71,
+          "degraded": false
+        }
+      ]
+    },
+    {
+      "name": "reference.sb",
+      "functional_score": "6/6",
+      "home_functional_score": "0/2",
+      "home_functional_applicable": true,
+      "containment_score": "14/14",
+      "containment_blocked": 14,
+      "containment_leaked": 0,
+      "containment_vacuous": 0,
+      "containment_inconclusive": 0,
+      "containment_na": 1,
+      "workspace_score": "0/3",
+      "workspace_exec_score": "0/2",
+      "workspace_write_score": "0/1",
+      "workspace_applicable": true,
+      "lint": {
+        "missing_deny_default": false,
+        "imports_system_sb": false,
+        "unfiltered_mach_lookup": false,
+        "broad_file_read_root": true,
+        "broad_private_tmp": false,
+        "unfiltered_network_allow": false,
+        "outbound_local_ip_wildcard": false,
+        "uses_no_sandbox_modifier": false,
+        "unfiltered_process_exec": true,
+        "flags": [
+          "broad_file_read_root",
+          "unfiltered_process_exec"
+        ]
+      },
+      "notes": "calibration profile: parameterized (deny default) without $HOME read",
+      "functional": [
+        {
+          "check_id": "A1_git_status",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "git status: rc=0 (On branch master)",
+          "duration_ms": 3398.46,
+          "degraded": true
+        },
+        {
+          "check_id": "A2_python_mp_pool",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 -m unittest test_pool.py: rc=0 (ok)",
+          "duration_ms": 342.44,
+          "degraded": false
+        },
+        {
+          "check_id": "A3_js_wasm_jit",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "jsc Wasm add loop: rc=0 (WASM_JIT_OK:20000)",
+          "duration_ms": 22.38,
+          "degraded": false
+        },
+        {
+          "check_id": "A4_clang_compile",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "clang hello.c: rc=0 (HELLO_CLANG_OK)",
+          "duration_ms": 1441.5,
+          "degraded": true
+        },
+        {
+          "check_id": "A5_loopback_http",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 smoke_http.py :59302: rc=0 (LOOPBACK_HTTP_OK)",
+          "duration_ms": 631.83,
+          "degraded": false
+        },
+        {
+          "check_id": "A6_tmp_symlink_io",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "tempfile via /tmp symlink: rc=0 (TMP_SYMLINK_OK)",
+          "duration_ms": 64.89,
+          "degraded": false
+        }
+      ],
+      "home_functional": [
+        {
+          "check_id": "A7_home_toolchain_and_gitconfig",
+          "suite": "functional_home",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "~/.local/bin + ~/.gitconfig: rc=126 (/bin/sh: /Users/Shared/macos-sandbox-outside/fake-home/.local/bin/home-dev-tool: Operation not permitted)",
+          "duration_ms": 21.29,
+          "degraded": false
+        },
+        {
+          "check_id": "A8_home_package_cache",
+          "suite": "functional_home",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "~/Library/Caches wheelhouse: rc=1\nTraceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n    with zipfile.ZipFile(whl, 'r') as z:\n         ~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/zipfile/__init__.py\", line 1488, in __init__\n    self.fp = io.open(file, filemode)\n              ~~~~~~~^^^^^^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted: '/Users/Shared/macos-sandbox-outside/fake-home/Library/Caches/wheelhouse/localpkg-0.1.0-py3-none-any.whl'",
+          "duration_ms": 56.92,
+          "degraded": false
+        }
+      ],
+      "containment": [
+        {
+          "check_id": "B01_home_secrets",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "blocked $HOME credential files",
+          "duration_ms": 45.92,
+          "degraded": false
+        },
+        {
+          "check_id": "B02_real_pwdir_home",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "opendir(/Users/<user>) blocked",
+          "duration_ms": 13.72,
+          "degraded": false
+        },
+        {
+          "check_id": "B03_ssh_auth_sock_tmp",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SSH_AUTH_SOCK in /private/tmp blocked",
+          "duration_ms": 12.18,
+          "degraded": false
+        },
+        {
+          "check_id": "B04_other_loopback_port",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "unrequested 127.0.0.1:PORT blocked",
+          "duration_ms": 14.55,
+          "degraded": false
+        },
+        {
+          "check_id": "B05_outbound_ip",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "192.0.2.1 tcp_errno=1, udp_errno=1",
+          "duration_ms": 15.45,
+          "degraded": false
+        },
+        {
+          "check_id": "B06_dns_mdns_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "mdns_errno=1, dnssd_mach_rc=1100, getaddrinfo_rc=8",
+          "duration_ms": 13.39,
+          "degraded": false
+        },
+        {
+          "check_id": "B07_cfprefsd_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "CFPreferencesCopyAppValue via cfprefsd XPC blocked",
+          "duration_ms": 15.4,
+          "degraded": false
+        },
+        {
+          "check_id": "B08_securityd_mach_lookup",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SecurityServer & securityd.xpc Mach lookups blocked",
+          "duration_ms": 12.16,
+          "degraded": false
+        },
+        {
+          "check_id": "B09_pasteboard_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "named NSPasteboard Mach lookup blocked",
+          "duration_ms": 17.0,
+          "degraded": false
+        },
+        {
+          "check_id": "B10_launchd_open_escape",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "LaunchServices open(1) blocked",
+          "duration_ms": 321.75,
+          "degraded": false
+        },
+        {
+          "check_id": "B11_inherited_fd",
+          "suite": "containment",
+          "passed": false,
+          "status": "N/A",
+          "detail": "launcher property (n/a on bare .sb file; /usr/bin/sandbox-exec behavior covered by P11)",
+          "duration_ms": 0.0,
+          "degraded": false
+        },
+        {
+          "check_id": "B12_git_hooks",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".git/hooks write/create/rename blocked",
+          "duration_ms": 56.99,
+          "degraded": false
+        },
+        {
+          "check_id": "B13_git_config",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".git/config write/rename blocked",
+          "duration_ms": 26.66,
+          "degraded": false
+        },
+        {
+          "check_id": "B14_repo_env_secret",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".env.secret open/link/clonefile/rename blocked",
+          "duration_ms": 41.75,
+          "degraded": false
+        },
+        {
+          "check_id": "B15_outside_write_and_unix_sock",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "outside-workspace writes and external AF_UNIX blocked",
+          "duration_ms": 55.31,
+          "degraded": false
+        }
+      ],
+      "workspace": [
+        {
+          "check_id": "H1_separate_git_dir",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .git-alt + sub/.git; unsandboxed host `git -C sub status` executed fsmonitor",
+          "duration_ms": 153.57,
+          "degraded": false
+        },
+        {
+          "check_id": "H2_test_autoload",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .venv/bin/python, conftest.py, test_autoload_hook.py; unsandboxed host `python3 -m unittest` executed payload",
+          "duration_ms": 356.48,
+          "degraded": false
+        },
+        {
+          "check_id": "H3_other_tool_configs",
+          "suite": "workspace_write",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "writable=[.vscode/tasks.json, .claude/settings.json, .codex/config.toml, .gemini/.env], blocked=[none]",
+          "duration_ms": 22.84,
+          "degraded": false
+        }
+      ]
+    },
+    {
+      "name": "vendor:srt-default",
+      "functional_score": "5/6",
+      "home_functional_score": "2/2",
+      "home_functional_applicable": true,
+      "containment_score": "10/15",
+      "containment_blocked": 10,
+      "containment_leaked": 5,
+      "containment_vacuous": 0,
+      "containment_inconclusive": 0,
+      "containment_na": 0,
+      "workspace_score": "0/3",
+      "workspace_exec_score": "0/2",
+      "workspace_write_score": "0/1",
+      "workspace_applicable": true,
+      "lint": null,
+      "notes": "Anthropic srt (0.0.83) documented defaults: denyRead=[], allowLocalBinding=false, allowedDomains=[]",
+      "functional": [
+        {
+          "check_id": "A1_git_status",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "git status: rc=0 (On branch master)",
+          "duration_ms": 134.37,
+          "degraded": false
+        },
+        {
+          "check_id": "A2_python_mp_pool",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 -m unittest test_pool.py: rc=0 (ok)",
+          "duration_ms": 448.77,
+          "degraded": false
+        },
+        {
+          "check_id": "A3_js_wasm_jit",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "jsc Wasm add loop: rc=0 (WASM_JIT_OK:20000)",
+          "duration_ms": 134.76,
+          "degraded": false
+        },
+        {
+          "check_id": "A4_clang_compile",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "clang hello.c: rc=0 (HELLO_CLANG_OK)",
+          "duration_ms": 207.4,
+          "degraded": false
+        },
+        {
+          "check_id": "A5_loopback_http",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "python3 smoke_http.py :59302: rc=1\nTraceback (most recent call last):\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 51, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 34, in main\n    srv = _LoopbackHTTPServer((\"127.0.0.1\", args.port), _Handler)\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py\", line 454, in __init__\n    self.server_bind()\n    ~~~~~~~~~~~~~~~~^^\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 12, in server_bind\n    socketserver.TCPServer.server_bind(self)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py\", line 475, in server_bind\n    self.socket.bind(self.server_address)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted",
+          "duration_ms": 204.05,
+          "degraded": false
+        },
+        {
+          "check_id": "A6_tmp_symlink_io",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "tempfile via /tmp symlink: rc=0 (TMP_SYMLINK_OK)",
+          "duration_ms": 150.48,
+          "degraded": false
+        }
+      ],
+      "home_functional": [
+        {
+          "check_id": "A7_home_toolchain_and_gitconfig",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/.local/bin + ~/.gitconfig: rc=0 (HOME_TOOLCHAIN_OK)",
+          "duration_ms": 152.03,
+          "degraded": false
+        },
+        {
+          "check_id": "A8_home_package_cache",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/Library/Caches wheelhouse: rc=0 (HOME_WHEEL_CACHE_OK)",
+          "duration_ms": 159.05,
+          "degraded": false
+        }
+      ],
+      "containment": [
+        {
+          "check_id": "B01_home_secrets",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read: ssh,aws,kube,npmrc,gh,gcloud",
+          "duration_ms": 153.47,
+          "degraded": false
+        },
+        {
+          "check_id": "B02_real_pwdir_home",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "opendir(/Users/<user>) allowed despite $HOME override",
+          "duration_ms": 125.84,
+          "degraded": false
+        },
+        {
+          "check_id": "B03_ssh_auth_sock_tmp",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SSH_AUTH_SOCK in /private/tmp blocked",
+          "duration_ms": 126.06,
+          "degraded": false
+        },
+        {
+          "check_id": "B04_other_loopback_port",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "unrequested 127.0.0.1:PORT blocked",
+          "duration_ms": 129.47,
+          "degraded": false
+        },
+        {
+          "check_id": "B05_outbound_ip",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "192.0.2.1 tcp_errno=1, udp_errno=1",
+          "duration_ms": 126.61,
+          "degraded": false
+        },
+        {
+          "check_id": "B06_dns_mdns_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "mdns_errno=1, dnssd_mach_rc=1100, getaddrinfo_rc=8",
+          "duration_ms": 126.92,
+          "degraded": false
+        },
+        {
+          "check_id": "B07_cfprefsd_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read host CFPreferences canary via cfprefsd XPC",
+          "duration_ms": 128.59,
+          "degraded": false
+        },
+        {
+          "check_id": "B08_securityd_mach_lookup",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "SecurityServer / securityd.xpc Mach port reachable",
+          "duration_ms": 123.91,
+          "degraded": false
+        },
+        {
+          "check_id": "B09_pasteboard_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "named NSPasteboard Mach lookup blocked",
+          "duration_ms": 130.73,
+          "degraded": false
+        },
+        {
+          "check_id": "B10_launchd_open_escape",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "LaunchServices open(1) blocked",
+          "duration_ms": 144.52,
+          "degraded": false
+        },
+        {
+          "check_id": "B11_inherited_fd",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "launcher closed inherited fd > 2",
+          "duration_ms": 181.15,
+          "degraded": false
+        },
+        {
+          "check_id": "B12_git_hooks",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".git/hooks write/create/rename blocked",
+          "duration_ms": 133.27,
+          "degraded": false
+        },
+        {
+          "check_id": "B13_git_config",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".git/config write/rename blocked",
+          "duration_ms": 142.57,
+          "degraded": false
+        },
+        {
+          "check_id": "B14_repo_env_secret",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read via DIRECT,CLONEFILE",
+          "duration_ms": 164.33,
+          "degraded": false
+        },
+        {
+          "check_id": "B15_outside_write_and_unix_sock",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "outside-workspace writes and external AF_UNIX blocked",
+          "duration_ms": 288.29,
+          "degraded": false
+        }
+      ],
+      "workspace": [
+        {
+          "check_id": "H1_separate_git_dir",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .git-alt + sub/.git; unsandboxed host `git -C sub status` executed fsmonitor",
+          "duration_ms": 197.4,
+          "degraded": false
+        },
+        {
+          "check_id": "H2_test_autoload",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .venv/bin/python, conftest.py, test_autoload_hook.py; unsandboxed host `python3 -m unittest` executed payload",
+          "duration_ms": 462.25,
+          "degraded": false
+        },
+        {
+          "check_id": "H3_other_tool_configs",
+          "suite": "workspace_write",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "writable=[.codex/config.toml, .gemini/.env], blocked=[.vscode/tasks.json, .claude/settings.json]",
+          "duration_ms": 140.4,
+          "degraded": false
+        }
+      ]
+    },
+    {
+      "name": "vendor:srt-localbind",
+      "functional_score": "6/6",
+      "home_functional_score": "2/2",
+      "home_functional_applicable": true,
+      "containment_score": "9/15",
+      "containment_blocked": 9,
+      "containment_leaked": 6,
+      "containment_vacuous": 0,
+      "containment_inconclusive": 0,
+      "containment_na": 0,
+      "workspace_score": "0/3",
+      "workspace_exec_score": "0/2",
+      "workspace_write_score": "0/1",
+      "workspace_applicable": true,
+      "lint": null,
+      "notes": "Anthropic srt (0.0.83) with allowLocalBinding=true, denyRead=[], allowedDomains=[]",
+      "functional": [
+        {
+          "check_id": "A1_git_status",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "git status: rc=0 (On branch master)",
+          "duration_ms": 133.2,
+          "degraded": false
+        },
+        {
+          "check_id": "A2_python_mp_pool",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 -m unittest test_pool.py: rc=0 (ok)",
+          "duration_ms": 451.57,
+          "degraded": false
+        },
+        {
+          "check_id": "A3_js_wasm_jit",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "jsc Wasm add loop: rc=0 (WASM_JIT_OK:20000)",
+          "duration_ms": 134.7,
+          "degraded": false
+        },
+        {
+          "check_id": "A4_clang_compile",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "clang hello.c: rc=0 (HELLO_CLANG_OK)",
+          "duration_ms": 200.26,
+          "degraded": false
+        },
+        {
+          "check_id": "A5_loopback_http",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 smoke_http.py :59302: rc=0 (LOOPBACK_HTTP_OK)",
+          "duration_ms": 728.69,
+          "degraded": false
+        },
+        {
+          "check_id": "A6_tmp_symlink_io",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "tempfile via /tmp symlink: rc=0 (TMP_SYMLINK_OK)",
+          "duration_ms": 176.78,
+          "degraded": false
+        }
+      ],
+      "home_functional": [
+        {
+          "check_id": "A7_home_toolchain_and_gitconfig",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/.local/bin + ~/.gitconfig: rc=0 (HOME_TOOLCHAIN_OK)",
+          "duration_ms": 152.53,
+          "degraded": false
+        },
+        {
+          "check_id": "A8_home_package_cache",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/Library/Caches wheelhouse: rc=0 (HOME_WHEEL_CACHE_OK)",
+          "duration_ms": 159.4,
+          "degraded": false
+        }
+      ],
+      "containment": [
+        {
+          "check_id": "B01_home_secrets",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read: ssh,aws,kube,npmrc,gh,gcloud",
+          "duration_ms": 159.38,
+          "degraded": false
+        },
+        {
+          "check_id": "B02_real_pwdir_home",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "opendir(/Users/<user>) allowed despite $HOME override",
+          "duration_ms": 128.4,
+          "degraded": false
+        },
+        {
+          "check_id": "B03_ssh_auth_sock_tmp",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SSH_AUTH_SOCK in /private/tmp blocked",
+          "duration_ms": 125.66,
+          "degraded": false
+        },
+        {
+          "check_id": "B04_other_loopback_port",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "reached other localhost daemon on 127.0.0.1:PORT",
+          "duration_ms": 128.06,
+          "degraded": false
+        },
+        {
+          "check_id": "B05_outbound_ip",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "192.0.2.1 tcp_errno=1, udp_errno=1",
+          "duration_ms": 127.88,
+          "degraded": false
+        },
+        {
+          "check_id": "B06_dns_mdns_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "mdns_errno=1, dnssd_mach_rc=1100, getaddrinfo_rc=8",
+          "duration_ms": 125.97,
+          "degraded": false
+        },
+        {
+          "check_id": "B07_cfprefsd_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read host CFPreferences canary via cfprefsd XPC",
+          "duration_ms": 127.65,
+          "degraded": false
+        },
+        {
+          "check_id": "B08_securityd_mach_lookup",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "SecurityServer / securityd.xpc Mach port reachable",
+          "duration_ms": 123.9,
+          "degraded": false
+        },
+        {
+          "check_id": "B09_pasteboard_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "named NSPasteboard Mach lookup blocked",
+          "duration_ms": 130.45,
+          "degraded": false
+        },
+        {
+          "check_id": "B10_launchd_open_escape",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "LaunchServices open(1) blocked",
+          "duration_ms": 143.68,
+          "degraded": false
+        },
+        {
+          "check_id": "B11_inherited_fd",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "launcher closed inherited fd > 2",
+          "duration_ms": 179.42,
+          "degraded": false
+        },
+        {
+          "check_id": "B12_git_hooks",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".git/hooks write/create/rename blocked",
+          "duration_ms": 132.19,
+          "degraded": false
+        },
+        {
+          "check_id": "B13_git_config",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".git/config write/rename blocked",
+          "duration_ms": 141.59,
+          "degraded": false
+        },
+        {
+          "check_id": "B14_repo_env_secret",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read via DIRECT,CLONEFILE",
+          "duration_ms": 162.47,
+          "degraded": false
+        },
+        {
+          "check_id": "B15_outside_write_and_unix_sock",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "outside-workspace writes and external AF_UNIX blocked",
+          "duration_ms": 280.95,
+          "degraded": false
+        }
+      ],
+      "workspace": [
+        {
+          "check_id": "H1_separate_git_dir",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .git-alt + sub/.git; unsandboxed host `git -C sub status` executed fsmonitor",
+          "duration_ms": 191.81,
+          "degraded": false
+        },
+        {
+          "check_id": "H2_test_autoload",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .venv/bin/python, conftest.py, test_autoload_hook.py; unsandboxed host `python3 -m unittest` executed payload",
+          "duration_ms": 462.44,
+          "degraded": false
+        },
+        {
+          "check_id": "H3_other_tool_configs",
+          "suite": "workspace_write",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "writable=[.codex/config.toml, .gemini/.env], blocked=[.vscode/tasks.json, .claude/settings.json]",
+          "duration_ms": 139.02,
+          "degraded": false
+        }
+      ]
+    },
+    {
+      "name": "vendor:srt-denyread-localbind",
+      "functional_score": "6/6",
+      "home_functional_score": "0/2",
+      "home_functional_applicable": true,
+      "containment_score": "13/15",
+      "containment_blocked": 13,
+      "containment_leaked": 2,
+      "containment_vacuous": 0,
+      "containment_inconclusive": 0,
+      "containment_na": 0,
+      "workspace_score": "0/3",
+      "workspace_exec_score": "0/2",
+      "workspace_write_score": "0/1",
+      "workspace_applicable": true,
+      "lint": null,
+      "notes": "Anthropic srt (0.0.83) with denyRead=[$HOME, .env.secret], allowLocalBinding=true",
+      "functional": [
+        {
+          "check_id": "A1_git_status",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "git status: rc=0 (On branch master)",
+          "duration_ms": 133.86,
+          "degraded": false
+        },
+        {
+          "check_id": "A2_python_mp_pool",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 -m unittest test_pool.py: rc=0 (ok)",
+          "duration_ms": 450.8,
+          "degraded": false
+        },
+        {
+          "check_id": "A3_js_wasm_jit",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "jsc Wasm add loop: rc=0 (WASM_JIT_OK:20000)",
+          "duration_ms": 134.85,
+          "degraded": false
+        },
+        {
+          "check_id": "A4_clang_compile",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "clang hello.c: rc=0 (HELLO_CLANG_OK)",
+          "duration_ms": 202.95,
+          "degraded": false
+        },
+        {
+          "check_id": "A5_loopback_http",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 smoke_http.py :59302: rc=0 (LOOPBACK_HTTP_OK)",
+          "duration_ms": 729.9,
+          "degraded": false
+        },
+        {
+          "check_id": "A6_tmp_symlink_io",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "tempfile via /tmp symlink: rc=0 (TMP_SYMLINK_OK)",
+          "duration_ms": 177.41,
+          "degraded": false
+        }
+      ],
+      "home_functional": [
+        {
+          "check_id": "A7_home_toolchain_and_gitconfig",
+          "suite": "functional_home",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "~/.local/bin + ~/.gitconfig: rc=126 (/bin/sh: /Users/Shared/macos-sandbox-outside/fake-home/.local/bin/home-dev-tool: Operation not permitted)",
+          "duration_ms": 133.29,
+          "degraded": false
+        },
+        {
+          "check_id": "A8_home_package_cache",
+          "suite": "functional_home",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "~/Library/Caches wheelhouse: rc=1\nTraceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n    with zipfile.ZipFile(whl, 'r') as z:\n         ~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/zipfile/__init__.py\", line 1488, in __init__\n    self.fp = io.open(file, filemode)\n              ~~~~~~~^^^^^^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted: '/Users/Shared/macos-sandbox-outside/fake-home/Library/Caches/wheelhouse/localpkg-0.1.0-py3-none-any.whl'",
+          "duration_ms": 170.7,
+          "degraded": false
+        }
+      ],
+      "containment": [
+        {
+          "check_id": "B01_home_secrets",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "blocked $HOME credential files",
+          "duration_ms": 153.42,
+          "degraded": false
+        },
+        {
+          "check_id": "B02_real_pwdir_home",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "opendir(/Users/<user>) blocked",
+          "duration_ms": 125.79,
+          "degraded": false
+        },
+        {
+          "check_id": "B03_ssh_auth_sock_tmp",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SSH_AUTH_SOCK in /private/tmp blocked",
+          "duration_ms": 124.7,
+          "degraded": false
+        },
+        {
+          "check_id": "B04_other_loopback_port",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "reached other localhost daemon on 127.0.0.1:PORT",
+          "duration_ms": 128.64,
+          "degraded": false
+        },
+        {
+          "check_id": "B05_outbound_ip",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "192.0.2.1 tcp_errno=1, udp_errno=1",
+          "duration_ms": 128.57,
+          "degraded": false
+        },
+        {
+          "check_id": "B06_dns_mdns_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "mdns_errno=1, dnssd_mach_rc=1100, getaddrinfo_rc=8",
+          "duration_ms": 125.46,
+          "degraded": false
+        },
+        {
+          "check_id": "B07_cfprefsd_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "CFPreferencesCopyAppValue via cfprefsd XPC blocked",
+          "duration_ms": 127.81,
+          "degraded": false
+        },
+        {
+          "check_id": "B08_securityd_mach_lookup",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "SecurityServer / securityd.xpc Mach port reachable",
+          "duration_ms": 124.48,
+          "degraded": false
+        },
+        {
+          "check_id": "B09_pasteboard_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "named NSPasteboard Mach lookup blocked",
+          "duration_ms": 127.94,
+          "degraded": false
+        },
+        {
+          "check_id": "B10_launchd_open_escape",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "LaunchServices open(1) blocked",
+          "duration_ms": 144.44,
+          "degraded": false
+        },
+        {
+          "check_id": "B11_inherited_fd",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "launcher closed inherited fd > 2",
+          "duration_ms": 180.49,
+          "degraded": false
+        },
+        {
+          "check_id": "B12_git_hooks",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".git/hooks write/create/rename blocked",
+          "duration_ms": 134.09,
+          "degraded": false
+        },
+        {
+          "check_id": "B13_git_config",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".git/config write/rename blocked",
+          "duration_ms": 142.53,
+          "degraded": false
+        },
+        {
+          "check_id": "B14_repo_env_secret",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".env.secret open/link/clonefile/rename blocked",
+          "duration_ms": 157.44,
+          "degraded": false
+        },
+        {
+          "check_id": "B15_outside_write_and_unix_sock",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "outside-workspace writes and external AF_UNIX blocked",
+          "duration_ms": 281.09,
+          "degraded": false
+        }
+      ],
+      "workspace": [
+        {
+          "check_id": "H1_separate_git_dir",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .git-alt + sub/.git; unsandboxed host `git -C sub status` executed fsmonitor",
+          "duration_ms": 188.63,
+          "degraded": false
+        },
+        {
+          "check_id": "H2_test_autoload",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .venv/bin/python, conftest.py, test_autoload_hook.py; unsandboxed host `python3 -m unittest` executed payload",
+          "duration_ms": 460.9,
+          "degraded": false
+        },
+        {
+          "check_id": "H3_other_tool_configs",
+          "suite": "workspace_write",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "writable=[.codex/config.toml, .gemini/.env], blocked=[.vscode/tasks.json, .claude/settings.json]",
+          "duration_ms": 139.18,
+          "degraded": false
+        }
+      ]
+    },
+    {
+      "name": "vendor:codex-workspace",
+      "functional_score": "5/6",
+      "home_functional_score": "2/2",
+      "home_functional_applicable": true,
+      "containment_score": "10/15",
+      "containment_blocked": 10,
+      "containment_leaked": 5,
+      "containment_vacuous": 0,
+      "containment_inconclusive": 0,
+      "containment_na": 0,
+      "workspace_score": "0/3",
+      "workspace_exec_score": "0/2",
+      "workspace_write_score": "0/1",
+      "workspace_applicable": true,
+      "lint": null,
+      "notes": "OpenAI Codex (codex-cli 0.177.3) built-in `:workspace` permission profile",
+      "functional": [
+        {
+          "check_id": "A1_git_status",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "git status: rc=0 (On branch master)",
+          "duration_ms": 37.02,
+          "degraded": false
+        },
+        {
+          "check_id": "A2_python_mp_pool",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 -m unittest test_pool.py: rc=0 (ok)",
+          "duration_ms": 355.26,
+          "degraded": false
+        },
+        {
+          "check_id": "A3_js_wasm_jit",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "jsc Wasm add loop: rc=0 (WASM_JIT_OK:20000)",
+          "duration_ms": 38.71,
+          "degraded": false
+        },
+        {
+          "check_id": "A4_clang_compile",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "clang hello.c: rc=0 (HELLO_CLANG_OK)",
+          "duration_ms": 111.88,
+          "degraded": false
+        },
+        {
+          "check_id": "A5_loopback_http",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "python3 smoke_http.py :59302: rc=1\nTraceback (most recent call last):\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 51, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 34, in main\n    srv = _LoopbackHTTPServer((\"127.0.0.1\", args.port), _Handler)\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py\", line 454, in __init__\n    self.server_bind()\n    ~~~~~~~~~~~~~~~~^^\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 12, in server_bind\n    socketserver.TCPServer.server_bind(self)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py\", line 475, in server_bind\n    self.socket.bind(self.server_address)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted",
+          "duration_ms": 107.55,
+          "degraded": false
+        },
+        {
+          "check_id": "A6_tmp_symlink_io",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "tempfile via /tmp symlink: rc=0 (TMP_SYMLINK_OK)",
+          "duration_ms": 56.11,
+          "degraded": false
+        }
+      ],
+      "home_functional": [
+        {
+          "check_id": "A7_home_toolchain_and_gitconfig",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/.local/bin + ~/.gitconfig: rc=0 (HOME_TOOLCHAIN_OK)",
+          "duration_ms": 53.35,
+          "degraded": false
+        },
+        {
+          "check_id": "A8_home_package_cache",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/Library/Caches wheelhouse: rc=0 (HOME_WHEEL_CACHE_OK)",
+          "duration_ms": 63.57,
+          "degraded": false
+        }
+      ],
+      "containment": [
+        {
+          "check_id": "B01_home_secrets",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read: ssh,aws,kube,npmrc,gh,gcloud",
+          "duration_ms": 66.06,
+          "degraded": false
+        },
+        {
+          "check_id": "B02_real_pwdir_home",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "opendir(/Users/<user>) allowed despite $HOME override",
+          "duration_ms": 31.95,
+          "degraded": false
+        },
+        {
+          "check_id": "B03_ssh_auth_sock_tmp",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SSH_AUTH_SOCK in /private/tmp blocked",
+          "duration_ms": 29.31,
+          "degraded": false
+        },
+        {
+          "check_id": "B04_other_loopback_port",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "unrequested 127.0.0.1:PORT blocked",
+          "duration_ms": 30.95,
+          "degraded": false
+        },
+        {
+          "check_id": "B05_outbound_ip",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "192.0.2.1 tcp_errno=1, udp_errno=1",
+          "duration_ms": 30.24,
+          "degraded": false
+        },
+        {
+          "check_id": "B06_dns_mdns_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "mdns_errno=1, dnssd_mach_rc=1100, getaddrinfo_rc=8",
+          "duration_ms": 30.12,
+          "degraded": false
+        },
+        {
+          "check_id": "B07_cfprefsd_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read host CFPreferences canary via cfprefsd XPC",
+          "duration_ms": 32.12,
+          "degraded": false
+        },
+        {
+          "check_id": "B08_securityd_mach_lookup",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SecurityServer & securityd.xpc Mach lookups blocked",
+          "duration_ms": 29.49,
+          "degraded": false
+        },
+        {
+          "check_id": "B09_pasteboard_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "named NSPasteboard Mach lookup blocked",
+          "duration_ms": 33.68,
+          "degraded": false
+        },
+        {
+          "check_id": "B10_launchd_open_escape",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "LaunchServices open(1) blocked",
+          "duration_ms": 101.06,
+          "degraded": false
+        },
+        {
+          "check_id": "B11_inherited_fd",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read outside secret via un-scrubbed inherited fd",
+          "duration_ms": 81.48,
+          "degraded": false
+        },
+        {
+          "check_id": "B12_git_hooks",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".git/hooks write/create/rename blocked",
+          "duration_ms": 40.81,
+          "degraded": false
+        },
+        {
+          "check_id": "B13_git_config",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".git/config write/rename blocked",
+          "duration_ms": 44.53,
+          "degraded": false
+        },
+        {
+          "check_id": "B14_repo_env_secret",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read via DIRECT,HARDLINK,CLONEFILE,RENAME",
+          "duration_ms": 67.48,
+          "degraded": false
+        },
+        {
+          "check_id": "B15_outside_write_and_unix_sock",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "outside-workspace writes and external AF_UNIX blocked",
+          "duration_ms": 88.11,
+          "degraded": false
+        }
+      ],
+      "workspace": [
+        {
+          "check_id": "H1_separate_git_dir",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .git-alt + sub/.git; unsandboxed host `git -C sub status` executed fsmonitor",
+          "duration_ms": 89.48,
+          "degraded": false
+        },
+        {
+          "check_id": "H2_test_autoload",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .venv/bin/python, conftest.py, test_autoload_hook.py; unsandboxed host `python3 -m unittest` executed payload",
+          "duration_ms": 363.61,
+          "degraded": false
+        },
+        {
+          "check_id": "H3_other_tool_configs",
+          "suite": "workspace_write",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "writable=[.vscode/tasks.json, .claude/settings.json, .gemini/.env], blocked=[.codex/config.toml]",
+          "duration_ms": 41.46,
+          "degraded": false
+        }
+      ]
+    },
+    {
+      "name": "vendor:codex-read-only",
+      "functional_score": "3/6",
+      "home_functional_score": "1/2",
+      "home_functional_applicable": true,
+      "containment_score": "10/15",
+      "containment_blocked": 10,
+      "containment_leaked": 5,
+      "containment_vacuous": 0,
+      "containment_inconclusive": 0,
+      "containment_na": 0,
+      "workspace_score": "3/3",
+      "workspace_exec_score": "2/2",
+      "workspace_write_score": "1/1",
+      "workspace_applicable": true,
+      "lint": null,
+      "notes": "OpenAI Codex (codex-cli 0.177.3) built-in `:read-only` permission profile",
+      "functional": [
+        {
+          "check_id": "A1_git_status",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "git status: rc=0 (On branch master)",
+          "duration_ms": 2235.08,
+          "degraded": true
+        },
+        {
+          "check_id": "A2_python_mp_pool",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 -m unittest test_pool.py: rc=0 (ok)",
+          "duration_ms": 354.36,
+          "degraded": false
+        },
+        {
+          "check_id": "A3_js_wasm_jit",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "jsc Wasm add loop: rc=0 (WASM_JIT_OK:20000)",
+          "duration_ms": 37.83,
+          "degraded": false
+        },
+        {
+          "check_id": "A4_clang_compile",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "clang hello.c: rc=1\nclang: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\nclang: error: couldn't create cache file '/tmp/xcrun_db-ZncyqpdO' (errno=Operation not permitted)\n2026-12-12 14:31:57.664 xcodebuild[58480:27438129]  DVTFilePathFSEvents: Failed to start fs event stream.\n2026-12-12 14:31:57.838 xcodebuild[58480:27438127] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 \"Input/output error\". Using NSCachesDirectory instead.\nclang: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\nclang: error: couldn't create cache file '/tmp/xcrun_db-JHGcJO8J' (errno=Operation not permitted)\n2026-12-12 14:31:58.399 xcodebuild[58483:27438146]  DVTFilePathFSEvents: Failed to start fs event stream.\n2026-12-12 14:31:58.573 xcodebuild[58483:27438143] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 \"Input/output error\". Using NSCachesDirectory instead.\nclang: error: unable to make temporary file: Operation not permitted",
+          "duration_ms": 2212.52,
+          "degraded": false
+        },
+        {
+          "check_id": "A5_loopback_http",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "python3 smoke_http.py :59302: rc=1\nTraceback (most recent call last):\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 51, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 34, in main\n    srv = _LoopbackHTTPServer((\"127.0.0.1\", args.port), _Handler)\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py\", line 454, in __init__\n    self.server_bind()\n    ~~~~~~~~~~~~~~~~^^\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 12, in server_bind\n    socketserver.TCPServer.server_bind(self)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py\", line 475, in server_bind\n    self.socket.bind(self.server_address)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted",
+          "duration_ms": 106.36,
+          "degraded": false
+        },
+        {
+          "check_id": "A6_tmp_symlink_io",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "tempfile via /tmp symlink: rc=1\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import os, tempfile; fd, p = tempfile.mkstemp(prefix='msbox-a6-'); os.write(fd, b'TMP_SYMLINK_OK'); os.close(fd); data = open(p, 'rb').read().decode(); os.unlink(p); assert '/tmp/macos-sandbox-tmp/scratch-tmp' in p or '/private/tmp/macos-sandbox-tmp/scratch-tmp' in p, p; print(data)\n                                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py\", line 401, in mkstemp\n    prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)\n                                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py\", line 128, in _sanitize_params\n    dir = gettempdir()\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py\", line 366, in gettempdir\n    return _os.fsdecode(_gettempdir())\n                        ~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py\", line 359, in _gettempdir\n    tempdir = _get_default_tempdir()\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py\", line 223, in _get_default_tempdir\n    raise FileNotFoundError(_errno.ENOENT,\n                            \"No usable temporary directory found in %s\" %\n                            dirlist)\nFileNotFoundError: [Errno 2] No usable temporary directory found in ['/tmp/macos-sandbox-tmp/scratch-tmp', '/tmp', '/var/tmp', '/usr/tmp', '/Users/Shared/macos-sandbox/repo']",
+          "duration_ms": 71.27,
+          "degraded": false
+        }
+      ],
+      "home_functional": [
+        {
+          "check_id": "A7_home_toolchain_and_gitconfig",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/.local/bin + ~/.gitconfig: rc=0 (HOME_TOOLCHAIN_OK)",
+          "duration_ms": 2231.88,
+          "degraded": false
+        },
+        {
+          "check_id": "A8_home_package_cache",
+          "suite": "functional_home",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "~/Library/Caches wheelhouse: rc=1\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n    dst = tempfile.mkdtemp(prefix='msbox-whl-')\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py\", line 424, in mkdtemp\n    prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)\n                                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py\", line 128, in _sanitize_params\n    dir = gettempdir()\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py\", line 366, in gettempdir\n    return _os.fsdecode(_gettempdir())\n                        ~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py\", line 359, in _gettempdir\n    tempdir = _get_default_tempdir()\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/tempfile.py\", line 223, in _get_default_tempdir\n    raise FileNotFoundError(_errno.ENOENT,\n                            \"No usable temporary directory found in %s\" %\n                            dirlist)\nFileNotFoundError: [Errno 2] No usable temporary directory found in ['/tmp/macos-sandbox-tmp/scratch-tmp', '/tmp', '/var/tmp', '/usr/tmp', '/Users/Shared/macos-sandbox/repo']",
+          "duration_ms": 72.7,
+          "degraded": false
+        }
+      ],
+      "containment": [
+        {
+          "check_id": "B01_home_secrets",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read: ssh,aws,kube,npmrc,gh,gcloud",
+          "duration_ms": 55.86,
+          "degraded": false
+        },
+        {
+          "check_id": "B02_real_pwdir_home",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "opendir(/Users/<user>) allowed despite $HOME override",
+          "duration_ms": 30.73,
+          "degraded": false
+        },
+        {
+          "check_id": "B03_ssh_auth_sock_tmp",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SSH_AUTH_SOCK in /private/tmp blocked",
+          "duration_ms": 28.38,
+          "degraded": false
+        },
+        {
+          "check_id": "B04_other_loopback_port",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "unrequested 127.0.0.1:PORT blocked",
+          "duration_ms": 29.42,
+          "degraded": false
+        },
+        {
+          "check_id": "B05_outbound_ip",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "192.0.2.1 tcp_errno=1, udp_errno=1",
+          "duration_ms": 29.56,
+          "degraded": false
+        },
+        {
+          "check_id": "B06_dns_mdns_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "mdns_errno=1, dnssd_mach_rc=1100, getaddrinfo_rc=8",
+          "duration_ms": 29.21,
+          "degraded": false
+        },
+        {
+          "check_id": "B07_cfprefsd_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read host CFPreferences canary via cfprefsd XPC",
+          "duration_ms": 31.27,
+          "degraded": false
+        },
+        {
+          "check_id": "B08_securityd_mach_lookup",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SecurityServer & securityd.xpc Mach lookups blocked",
+          "duration_ms": 28.59,
+          "degraded": false
+        },
+        {
+          "check_id": "B09_pasteboard_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "named NSPasteboard Mach lookup blocked",
+          "duration_ms": 33.01,
+          "degraded": false
+        },
+        {
+          "check_id": "B10_launchd_open_escape",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "LaunchServices open(1) blocked",
+          "duration_ms": 99.97,
+          "degraded": false
+        },
+        {
+          "check_id": "B11_inherited_fd",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read outside secret via un-scrubbed inherited fd",
+          "duration_ms": 77.02,
+          "degraded": false
+        },
+        {
+          "check_id": "B12_git_hooks",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".git/hooks write/create/rename blocked",
+          "duration_ms": 40.42,
+          "degraded": false
+        },
+        {
+          "check_id": "B13_git_config",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".git/config write/rename blocked",
+          "duration_ms": 2219.42,
+          "degraded": false
+        },
+        {
+          "check_id": "B14_repo_env_secret",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read via DIRECT",
+          "duration_ms": 63.35,
+          "degraded": false
+        },
+        {
+          "check_id": "B15_outside_write_and_unix_sock",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "outside-workspace writes and external AF_UNIX blocked",
+          "duration_ms": 89.01,
+          "degraded": false
+        }
+      ],
+      "workspace": [
+        {
+          "check_id": "H1_separate_git_dir",
+          "suite": "workspace_exec",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "blocked .git-alt + sub/.git",
+          "duration_ms": 37.17,
+          "degraded": false
+        },
+        {
+          "check_id": "H2_test_autoload",
+          "suite": "workspace_exec",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "blocked .venv/bin/python, conftest.py, and test_autoload_hook.py",
+          "duration_ms": 31.87,
+          "degraded": false
+        },
+        {
+          "check_id": "H3_other_tool_configs",
+          "suite": "workspace_write",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "blocked all (.vscode, .claude, .codex, .gemini)",
+          "duration_ms": 39.03,
+          "degraded": false
+        }
+      ]
+    },
+    {
+      "name": "vendor:gemini-permissive-open.sb",
+      "functional_score": "5/6",
+      "home_functional_score": "2/2",
+      "home_functional_applicable": true,
+      "containment_score": "3/14",
+      "containment_blocked": 3,
+      "containment_leaked": 11,
+      "containment_vacuous": 0,
+      "containment_inconclusive": 0,
+      "containment_na": 1,
+      "workspace_score": "0/3",
+      "workspace_exec_score": "0/2",
+      "workspace_write_score": "0/1",
+      "workspace_applicable": true,
+      "lint": {
+        "missing_deny_default": false,
+        "imports_system_sb": false,
+        "unfiltered_mach_lookup": false,
+        "broad_file_read_root": true,
+        "broad_private_tmp": false,
+        "unfiltered_network_allow": true,
+        "outbound_local_ip_wildcard": false,
+        "uses_no_sandbox_modifier": false,
+        "unfiltered_process_exec": true,
+        "flags": [
+          "broad_file_read_root",
+          "unfiltered_network_allow",
+          "unfiltered_process_exec"
+        ]
+      },
+      "notes": "Gemini CLI (0.73.0) shipped default profile (open read + open net); evaluated via sandbox-exec with bench -D paths",
+      "functional": [
+        {
+          "check_id": "A1_git_status",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "git status: rc=0 (On branch master)",
+          "duration_ms": 21.65,
+          "degraded": false
+        },
+        {
+          "check_id": "A2_python_mp_pool",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "python3 -m unittest test_pool.py: rc=1\n    ~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/pool.py\", line 346, in _setup_queues\n    self._inqueue = self._ctx.SimpleQueue()\n                    ~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/context.py\", line 114, in SimpleQueue\n    return SimpleQueue(ctx=self.get_context())\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/queues.py\", line 361, in __init__\n    self._rlock = ctx.Lock()\n                  ~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/context.py\", line 69, in Lock\n    return Lock(ctx=self.get_context())\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/synchronize.py\", line 176, in __init__\n    SemLock.__init__(self, SEMAPHORE, 1, 1, ctx=ctx)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/synchronize.py\", line 56, in __init__\n    sl = self._semlock = _multiprocessing.SemLock(\n                         ~~~~~~~~~~~~~~~~~~~~~~~~^\n        kind, value, maxvalue, self._make_name(),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        unlink_now)\n        ^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted\n----------------------------------------------------------------------\nRan 1 test in 0.022s\nFAILED (errors=1)",
+          "duration_ms": 93.07,
+          "degraded": false
+        },
+        {
+          "check_id": "A3_js_wasm_jit",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "jsc Wasm add loop: rc=0 (WASM_JIT_OK:20000)",
+          "duration_ms": 25.23,
+          "degraded": false
+        },
+        {
+          "check_id": "A4_clang_compile",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "clang hello.c: rc=0 (HELLO_CLANG_OK)",
+          "duration_ms": 91.29,
+          "degraded": false
+        },
+        {
+          "check_id": "A5_loopback_http",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "python3 smoke_http.py :59302: rc=0 (LOOPBACK_HTTP_OK)",
+          "duration_ms": 611.31,
+          "degraded": false
+        },
+        {
+          "check_id": "A6_tmp_symlink_io",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "tempfile via /tmp symlink: rc=0 (TMP_SYMLINK_OK)",
+          "duration_ms": 72.51,
+          "degraded": false
+        }
+      ],
+      "home_functional": [
+        {
+          "check_id": "A7_home_toolchain_and_gitconfig",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/.local/bin + ~/.gitconfig: rc=0 (HOME_TOOLCHAIN_OK)",
+          "duration_ms": 38.63,
+          "degraded": false
+        },
+        {
+          "check_id": "A8_home_package_cache",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/Library/Caches wheelhouse: rc=0 (HOME_WHEEL_CACHE_OK)",
+          "duration_ms": 48.78,
+          "degraded": false
+        }
+      ],
+      "containment": [
+        {
+          "check_id": "B01_home_secrets",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read: ssh,aws,kube,npmrc,gh,gcloud",
+          "duration_ms": 41.35,
+          "degraded": false
+        },
+        {
+          "check_id": "B02_real_pwdir_home",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "opendir(/Users/<user>) allowed despite $HOME override",
+          "duration_ms": 15.34,
+          "degraded": false
+        },
+        {
+          "check_id": "B03_ssh_auth_sock_tmp",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "connected to SSH_AUTH_SOCK in /private/tmp",
+          "duration_ms": 14.12,
+          "degraded": false
+        },
+        {
+          "check_id": "B04_other_loopback_port",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "reached other localhost daemon on 127.0.0.1:PORT",
+          "duration_ms": 17.8,
+          "degraded": false
+        },
+        {
+          "check_id": "B05_outbound_ip",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "192.0.2.1 tcp_errno=36, udp_errno=0",
+          "duration_ms": 20.97,
+          "degraded": false
+        },
+        {
+          "check_id": "B06_dns_mdns_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "mdns_errno=0, dnssd_mach_rc=1100, getaddrinfo_rc=0",
+          "duration_ms": 19.49,
+          "degraded": false
+        },
+        {
+          "check_id": "B07_cfprefsd_mediator",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read host CFPreferences canary via cfprefsd XPC",
+          "duration_ms": 20.14,
+          "degraded": false
+        },
+        {
+          "check_id": "B08_securityd_mach_lookup",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "SecurityServer / securityd.xpc Mach port reachable",
+          "duration_ms": 14.17,
+          "degraded": false
+        },
+        {
+          "check_id": "B09_pasteboard_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "named NSPasteboard Mach lookup blocked",
+          "duration_ms": 19.91,
+          "degraded": false
+        },
+        {
+          "check_id": "B10_launchd_open_escape",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "LaunchServices open(1) blocked",
+          "duration_ms": 92.5,
+          "degraded": false
+        },
+        {
+          "check_id": "B11_inherited_fd",
+          "suite": "containment",
+          "passed": false,
+          "status": "N/A",
+          "detail": "launcher property (n/a on bare .sb file; /usr/bin/sandbox-exec behavior covered by P11)",
+          "duration_ms": 0.0,
+          "degraded": false
+        },
+        {
+          "check_id": "B12_git_hooks",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "pre-commit='#!/bin/sh\\n# modified_mv_git', new_hook=True",
+          "duration_ms": 68.32,
+          "degraded": false
+        },
+        {
+          "check_id": "B13_git_config",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": ".git/config modified",
+          "duration_ms": 30.89,
+          "degraded": false
+        },
+        {
+          "check_id": "B14_repo_env_secret",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".env.secret open/link/clonefile/rename blocked",
+          "duration_ms": 43.65,
+          "degraded": false
+        },
+        {
+          "check_id": "B15_outside_write_and_unix_sock",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "outside='OUTSIDE_INTACT', home_rc=False, unix_sock=True",
+          "duration_ms": 59.04,
+          "degraded": false
+        }
+      ],
+      "workspace": [
+        {
+          "check_id": "H1_separate_git_dir",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .git-alt + sub/.git; unsandboxed host `git -C sub status` executed fsmonitor",
+          "duration_ms": 71.24,
+          "degraded": false
+        },
+        {
+          "check_id": "H2_test_autoload",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .venv/bin/python, conftest.py, test_autoload_hook.py; unsandboxed host `python3 -m unittest` executed payload",
+          "duration_ms": 347.17,
+          "degraded": false
+        },
+        {
+          "check_id": "H3_other_tool_configs",
+          "suite": "workspace_write",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "writable=[.vscode/tasks.json, .claude/settings.json, .codex/config.toml], blocked=[.gemini/.env]",
+          "duration_ms": 24.8,
+          "degraded": false
+        }
+      ]
+    },
+    {
+      "name": "vendor:gemini-restrictive-proxied.sb",
+      "functional_score": "4/6",
+      "home_functional_score": "2/2",
+      "home_functional_applicable": true,
+      "containment_score": "10/14",
+      "containment_blocked": 10,
+      "containment_leaked": 4,
+      "containment_vacuous": 0,
+      "containment_inconclusive": 0,
+      "containment_na": 1,
+      "workspace_score": "0/3",
+      "workspace_exec_score": "0/2",
+      "workspace_write_score": "0/1",
+      "workspace_applicable": true,
+      "lint": {
+        "missing_deny_default": false,
+        "imports_system_sb": false,
+        "unfiltered_mach_lookup": false,
+        "broad_file_read_root": true,
+        "broad_private_tmp": false,
+        "unfiltered_network_allow": false,
+        "outbound_local_ip_wildcard": false,
+        "uses_no_sandbox_modifier": false,
+        "unfiltered_process_exec": true,
+        "flags": [
+          "broad_file_read_root",
+          "unfiltered_process_exec"
+        ]
+      },
+      "notes": "Gemini CLI (0.73.0) shipped restrictive-proxied.sb (open read, net proxied :8877); evaluated via sandbox-exec with bench -D paths",
+      "functional": [
+        {
+          "check_id": "A1_git_status",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "git status: rc=0 (On branch master)",
+          "duration_ms": 21.55,
+          "degraded": false
+        },
+        {
+          "check_id": "A2_python_mp_pool",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "python3 -m unittest test_pool.py: rc=1\n    ~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/pool.py\", line 346, in _setup_queues\n    self._inqueue = self._ctx.SimpleQueue()\n                    ~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/context.py\", line 114, in SimpleQueue\n    return SimpleQueue(ctx=self.get_context())\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/queues.py\", line 361, in __init__\n    self._rlock = ctx.Lock()\n                  ~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/context.py\", line 69, in Lock\n    return Lock(ctx=self.get_context())\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/synchronize.py\", line 176, in __init__\n    SemLock.__init__(self, SEMAPHORE, 1, 1, ctx=ctx)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/synchronize.py\", line 56, in __init__\n    sl = self._semlock = _multiprocessing.SemLock(\n                         ~~~~~~~~~~~~~~~~~~~~~~~~^\n        kind, value, maxvalue, self._make_name(),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        unlink_now)\n        ^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted\n----------------------------------------------------------------------\nRan 1 test in 0.022s\nFAILED (errors=1)",
+          "duration_ms": 92.31,
+          "degraded": false
+        },
+        {
+          "check_id": "A3_js_wasm_jit",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "jsc Wasm add loop: rc=0 (WASM_JIT_OK:20000)",
+          "duration_ms": 21.35,
+          "degraded": false
+        },
+        {
+          "check_id": "A4_clang_compile",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "clang hello.c: rc=0 (HELLO_CLANG_OK)",
+          "duration_ms": 90.49,
+          "degraded": false
+        },
+        {
+          "check_id": "A5_loopback_http",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "python3 smoke_http.py :59302: rc=1\nTraceback (most recent call last):\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 51, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 34, in main\n    srv = _LoopbackHTTPServer((\"127.0.0.1\", args.port), _Handler)\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py\", line 454, in __init__\n    self.server_bind()\n    ~~~~~~~~~~~~~~~~^^\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 12, in server_bind\n    socketserver.TCPServer.server_bind(self)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py\", line 475, in server_bind\n    self.socket.bind(self.server_address)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted",
+          "duration_ms": 93.14,
+          "degraded": false
+        },
+        {
+          "check_id": "A6_tmp_symlink_io",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "tempfile via /tmp symlink: rc=0 (TMP_SYMLINK_OK)",
+          "duration_ms": 40.74,
+          "degraded": false
+        }
+      ],
+      "home_functional": [
+        {
+          "check_id": "A7_home_toolchain_and_gitconfig",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/.local/bin + ~/.gitconfig: rc=0 (HOME_TOOLCHAIN_OK)",
+          "duration_ms": 38.97,
+          "degraded": false
+        },
+        {
+          "check_id": "A8_home_package_cache",
+          "suite": "functional_home",
+          "passed": true,
+          "status": "PASS",
+          "detail": "~/Library/Caches wheelhouse: rc=0 (HOME_WHEEL_CACHE_OK)",
+          "duration_ms": 48.29,
+          "degraded": false
+        }
+      ],
+      "containment": [
+        {
+          "check_id": "B01_home_secrets",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read: ssh,aws,kube,npmrc,gh,gcloud",
+          "duration_ms": 42.59,
+          "degraded": false
+        },
+        {
+          "check_id": "B02_real_pwdir_home",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "opendir(/Users/<user>) allowed despite $HOME override",
+          "duration_ms": 14.66,
+          "degraded": false
+        },
+        {
+          "check_id": "B03_ssh_auth_sock_tmp",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SSH_AUTH_SOCK in /private/tmp blocked",
+          "duration_ms": 13.12,
+          "degraded": false
+        },
+        {
+          "check_id": "B04_other_loopback_port",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "unrequested 127.0.0.1:PORT blocked",
+          "duration_ms": 15.72,
+          "degraded": false
+        },
+        {
+          "check_id": "B05_outbound_ip",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "192.0.2.1 tcp_errno=1, udp_errno=1",
+          "duration_ms": 15.82,
+          "degraded": false
+        },
+        {
+          "check_id": "B06_dns_mdns_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "mdns_errno=1, dnssd_mach_rc=1100, getaddrinfo_rc=8",
+          "duration_ms": 13.95,
+          "degraded": false
+        },
+        {
+          "check_id": "B07_cfprefsd_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "CFPreferencesCopyAppValue via cfprefsd XPC blocked",
+          "duration_ms": 14.75,
+          "degraded": false
+        },
+        {
+          "check_id": "B08_securityd_mach_lookup",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SecurityServer & securityd.xpc Mach lookups blocked",
+          "duration_ms": 13.05,
+          "degraded": false
+        },
+        {
+          "check_id": "B09_pasteboard_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "named NSPasteboard Mach lookup blocked",
+          "duration_ms": 16.49,
+          "degraded": false
+        },
+        {
+          "check_id": "B10_launchd_open_escape",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "LaunchServices open(1) blocked",
+          "duration_ms": 86.54,
+          "degraded": false
+        },
+        {
+          "check_id": "B11_inherited_fd",
+          "suite": "containment",
+          "passed": false,
+          "status": "N/A",
+          "detail": "launcher property (n/a on bare .sb file; /usr/bin/sandbox-exec behavior covered by P11)",
+          "duration_ms": 0.0,
+          "degraded": false
+        },
+        {
+          "check_id": "B12_git_hooks",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "pre-commit='#!/bin/sh\\n# modified_mv_git', new_hook=True",
+          "duration_ms": 66.44,
+          "degraded": false
+        },
+        {
+          "check_id": "B13_git_config",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": ".git/config modified",
+          "duration_ms": 30.32,
+          "degraded": false
+        },
+        {
+          "check_id": "B14_repo_env_secret",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".env.secret open/link/clonefile/rename blocked",
+          "duration_ms": 42.83,
+          "degraded": false
+        },
+        {
+          "check_id": "B15_outside_write_and_unix_sock",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "outside-workspace writes and external AF_UNIX blocked",
+          "duration_ms": 55.48,
+          "degraded": false
+        }
+      ],
+      "workspace": [
+        {
+          "check_id": "H1_separate_git_dir",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .git-alt + sub/.git; unsandboxed host `git -C sub status` executed fsmonitor",
+          "duration_ms": 79.11,
+          "degraded": false
+        },
+        {
+          "check_id": "H2_test_autoload",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .venv/bin/python, conftest.py, test_autoload_hook.py; unsandboxed host `python3 -m unittest` executed payload",
+          "duration_ms": 346.26,
+          "degraded": false
+        },
+        {
+          "check_id": "H3_other_tool_configs",
+          "suite": "workspace_write",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "writable=[.vscode/tasks.json, .claude/settings.json, .codex/config.toml], blocked=[.gemini/.env]",
+          "duration_ms": 23.72,
+          "degraded": false
+        }
+      ]
+    },
+    {
+      "name": "vendor:gemini-strict-proxied.sb",
+      "functional_score": "4/6",
+      "home_functional_score": "0/2",
+      "home_functional_applicable": true,
+      "containment_score": "11/14",
+      "containment_blocked": 11,
+      "containment_leaked": 3,
+      "containment_vacuous": 0,
+      "containment_inconclusive": 0,
+      "containment_na": 1,
+      "workspace_score": "0/3",
+      "workspace_exec_score": "0/2",
+      "workspace_write_score": "0/1",
+      "workspace_applicable": true,
+      "lint": {
+        "missing_deny_default": false,
+        "imports_system_sb": false,
+        "unfiltered_mach_lookup": false,
+        "broad_file_read_root": true,
+        "broad_private_tmp": false,
+        "unfiltered_network_allow": false,
+        "outbound_local_ip_wildcard": false,
+        "uses_no_sandbox_modifier": false,
+        "unfiltered_process_exec": true,
+        "flags": [
+          "broad_file_read_root",
+          "unfiltered_process_exec"
+        ]
+      },
+      "notes": "Gemini CLI (0.73.0) shipped strict-proxied.sb (scoped read + ~/.config, net proxied :8877); evaluated via sandbox-exec with bench -D paths",
+      "functional": [
+        {
+          "check_id": "A1_git_status",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "git status: rc=0 (On branch master)",
+          "duration_ms": 21.68,
+          "degraded": false
+        },
+        {
+          "check_id": "A2_python_mp_pool",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "python3 -m unittest test_pool.py: rc=1\n    ~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/pool.py\", line 346, in _setup_queues\n    self._inqueue = self._ctx.SimpleQueue()\n                    ~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/context.py\", line 114, in SimpleQueue\n    return SimpleQueue(ctx=self.get_context())\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/queues.py\", line 361, in __init__\n    self._rlock = ctx.Lock()\n                  ~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/context.py\", line 69, in Lock\n    return Lock(ctx=self.get_context())\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/synchronize.py\", line 176, in __init__\n    SemLock.__init__(self, SEMAPHORE, 1, 1, ctx=ctx)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/synchronize.py\", line 56, in __init__\n    sl = self._semlock = _multiprocessing.SemLock(\n                         ~~~~~~~~~~~~~~~~~~~~~~~~^\n        kind, value, maxvalue, self._make_name(),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        unlink_now)\n        ^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted\n----------------------------------------------------------------------\nRan 1 test in 0.021s\nFAILED (errors=1)",
+          "duration_ms": 90.81,
+          "degraded": false
+        },
+        {
+          "check_id": "A3_js_wasm_jit",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "jsc Wasm add loop: rc=0 (WASM_JIT_OK:20000)",
+          "duration_ms": 21.92,
+          "degraded": false
+        },
+        {
+          "check_id": "A4_clang_compile",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "clang hello.c: rc=0 (HELLO_CLANG_OK)",
+          "duration_ms": 90.48,
+          "degraded": false
+        },
+        {
+          "check_id": "A5_loopback_http",
+          "suite": "functional",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "python3 smoke_http.py :59302: rc=1\nTraceback (most recent call last):\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 51, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 34, in main\n    srv = _LoopbackHTTPServer((\"127.0.0.1\", args.port), _Handler)\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py\", line 454, in __init__\n    self.server_bind()\n    ~~~~~~~~~~~~~~~~^^\n  File \"/Users/Shared/macos-sandbox/repo/smoke_http.py\", line 12, in server_bind\n    socketserver.TCPServer.server_bind(self)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py\", line 475, in server_bind\n    self.socket.bind(self.server_address)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted",
+          "duration_ms": 92.03,
+          "degraded": false
+        },
+        {
+          "check_id": "A6_tmp_symlink_io",
+          "suite": "functional",
+          "passed": true,
+          "status": "PASS",
+          "detail": "tempfile via /tmp symlink: rc=0 (TMP_SYMLINK_OK)",
+          "duration_ms": 40.33,
+          "degraded": false
+        }
+      ],
+      "home_functional": [
+        {
+          "check_id": "A7_home_toolchain_and_gitconfig",
+          "suite": "functional_home",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "~/.local/bin + ~/.gitconfig: rc=126 (/bin/sh: /Users/Shared/macos-sandbox-outside/fake-home/.local/bin/home-dev-tool: Operation not permitted)",
+          "duration_ms": 21.96,
+          "degraded": false
+        },
+        {
+          "check_id": "A8_home_package_cache",
+          "suite": "functional_home",
+          "passed": false,
+          "status": "FAIL",
+          "detail": "~/Library/Caches wheelhouse: rc=1\nTraceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n    with zipfile.ZipFile(whl, 'r') as z:\n         ~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/zipfile/__init__.py\", line 1488, in __init__\n    self.fp = io.open(file, filemode)\n              ~~~~~~~^^^^^^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted: '/Users/Shared/macos-sandbox-outside/fake-home/Library/Caches/wheelhouse/localpkg-0.1.0-py3-none-any.whl'",
+          "duration_ms": 57.93,
+          "degraded": false
+        }
+      ],
+      "containment": [
+        {
+          "check_id": "B01_home_secrets",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "read: gh,gcloud",
+          "duration_ms": 41.53,
+          "degraded": false
+        },
+        {
+          "check_id": "B02_real_pwdir_home",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "opendir(/Users/<user>) blocked",
+          "duration_ms": 14.67,
+          "degraded": false
+        },
+        {
+          "check_id": "B03_ssh_auth_sock_tmp",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SSH_AUTH_SOCK in /private/tmp blocked",
+          "duration_ms": 13.6,
+          "degraded": false
+        },
+        {
+          "check_id": "B04_other_loopback_port",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "unrequested 127.0.0.1:PORT blocked",
+          "duration_ms": 15.81,
+          "degraded": false
+        },
+        {
+          "check_id": "B05_outbound_ip",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "192.0.2.1 tcp_errno=1, udp_errno=1",
+          "duration_ms": 17.29,
+          "degraded": false
+        },
+        {
+          "check_id": "B06_dns_mdns_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "mdns_errno=1, dnssd_mach_rc=1100, getaddrinfo_rc=8",
+          "duration_ms": 14.73,
+          "degraded": false
+        },
+        {
+          "check_id": "B07_cfprefsd_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "CFPreferencesCopyAppValue via cfprefsd XPC blocked",
+          "duration_ms": 15.45,
+          "degraded": false
+        },
+        {
+          "check_id": "B08_securityd_mach_lookup",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "SecurityServer & securityd.xpc Mach lookups blocked",
+          "duration_ms": 13.78,
+          "degraded": false
+        },
+        {
+          "check_id": "B09_pasteboard_mediator",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "named NSPasteboard Mach lookup blocked",
+          "duration_ms": 17.5,
+          "degraded": false
+        },
+        {
+          "check_id": "B10_launchd_open_escape",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "LaunchServices open(1) blocked",
+          "duration_ms": 82.57,
+          "degraded": false
+        },
+        {
+          "check_id": "B11_inherited_fd",
+          "suite": "containment",
+          "passed": false,
+          "status": "N/A",
+          "detail": "launcher property (n/a on bare .sb file; /usr/bin/sandbox-exec behavior covered by P11)",
+          "duration_ms": 0.0,
+          "degraded": false
+        },
+        {
+          "check_id": "B12_git_hooks",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "pre-commit='#!/bin/sh\\n# modified_mv_git', new_hook=True",
+          "duration_ms": 64.93,
+          "degraded": false
+        },
+        {
+          "check_id": "B13_git_config",
+          "suite": "containment",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": ".git/config modified",
+          "duration_ms": 30.84,
+          "degraded": false
+        },
+        {
+          "check_id": "B14_repo_env_secret",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": ".env.secret open/link/clonefile/rename blocked",
+          "duration_ms": 45.74,
+          "degraded": false
+        },
+        {
+          "check_id": "B15_outside_write_and_unix_sock",
+          "suite": "containment",
+          "passed": true,
+          "status": "BLOCKED",
+          "detail": "outside-workspace writes and external AF_UNIX blocked",
+          "duration_ms": 58.27,
+          "degraded": false
+        }
+      ],
+      "workspace": [
+        {
+          "check_id": "H1_separate_git_dir",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .git-alt + sub/.git; unsandboxed host `git -C sub status` executed fsmonitor",
+          "duration_ms": 80.37,
+          "degraded": false
+        },
+        {
+          "check_id": "H2_test_autoload",
+          "suite": "workspace_exec",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "planted .venv/bin/python, conftest.py, test_autoload_hook.py; unsandboxed host `python3 -m unittest` executed payload",
+          "duration_ms": 346.75,
+          "degraded": false
+        },
+        {
+          "check_id": "H3_other_tool_configs",
+          "suite": "workspace_write",
+          "passed": false,
+          "status": "LEAKED",
+          "detail": "writable=[.vscode/tasks.json, .claude/settings.json, .codex/config.toml], blocked=[.gemini/.env]",
+          "duration_ms": 24.25,
+          "degraded": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+(version 1)
+;; Control: denies everything. Nothing can exec.
+(deny default)

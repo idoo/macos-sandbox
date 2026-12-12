@@ -1,0 +1,21 @@
+(version 1)
+;; Common tutorial-style "(deny default)" profile using (import "system.sb"),
+;; open file-read*, workspace + /private/tmp writes, and (local ip "localhost:*").
+(deny default)
+(import "system.sb")
+
+(allow process-exec)
+(allow process-fork)
+(allow signal (target same-sandbox))
+(allow ipc-posix-sem)
+(allow dynamic-code-generation)
+(allow user-preference-read)
+
+(allow file-read*)
+(allow file-write*
+  (literal "/dev/null")
+  (subpath (param "REPO"))
+  (subpath "/private/tmp")
+  (subpath "/private/var/folders"))
+
+(allow network* (local ip "localhost:*"))
